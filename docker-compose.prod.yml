@@ -84,5 +84,20 @@ services:
       backend:
         condition: service_healthy
 
+  # Urukais.com — sitio estático (Astro) servido con nginx
+  urukaiscom:
+    build:
+      context: ./urukaiscom
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${URUKAISCOM_PORT:-4321}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
 volumes:
   postgres_data:

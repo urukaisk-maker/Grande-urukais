@@ -95,6 +95,7 @@ fi
 env_value() { grep -E "^$1=" "$ENV_FILE" | tail -1 | cut -d= -f2- || true; }
 BACKEND_PORT="${BACKEND_PORT:-$(env_value BACKEND_PORT)}"; BACKEND_PORT="${BACKEND_PORT:-3000}"
 ADMIN_PORT="${ADMIN_PORT:-$(env_value ADMIN_PORT)}"; ADMIN_PORT="${ADMIN_PORT:-3001}"
+URUKAISCOM_PORT="${URUKAISCOM_PORT:-$(env_value URUKAISCOM_PORT)}"; URUKAISCOM_PORT="${URUKAISCOM_PORT:-4321}"
 
 if $SEED && [[ -z "$(env_value SEED_ADMIN_PASSWORD)" ]]; then
   SEED_ADMIN_PASSWORD="$(openssl rand -hex 12)"
@@ -145,6 +146,7 @@ fi
 info "Despliegue completado 🎉"
 cat <<EOF
   🖥️  Panel admin : http://localhost:${ADMIN_PORT}
+  🌐 Urukais.com  : http://localhost:${URUKAISCOM_PORT}
   🔌 API          : http://localhost:${BACKEND_PORT}/api/v1
   ❤️  Health       : ${HEALTH_URL}
   📚 Swagger      : http://localhost:${BACKEND_PORT}/api/v1/docs (solo si SWAGGER_ENABLED=true)

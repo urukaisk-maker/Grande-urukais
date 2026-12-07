@@ -30,6 +30,7 @@ URLs locales:
 | Servicio | URL |
 |---|---|
 | Panel admin | http://localhost:3001 |
+| Urukais.com (Astro + nginx) | http://localhost:4321 |
 | API | http://localhost:3000/api/v1 |
 | Health | http://localhost:3000/api/v1/health |
 | Swagger | http://localhost:3000/api/v1/docs (solo con `SWAGGER_ENABLED=true`) |
