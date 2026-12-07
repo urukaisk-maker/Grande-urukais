@@ -1,5 +1,7 @@
 # Urukais Klick
 
+![Ciudad futurista con interfaz holográfica de comercio](docs/images/hero-futuristic.jpg)
+
 > Aplicación completa — Frontend, Backend e Infraestructura.
 
 ## Sobre el proyecto
@@ -7,6 +9,19 @@
 Urukais Klick es una aplicación profesional construida con arquitectura moderna, escalable y orientada a microservicios. Nace de la pasión por convertir ideas en realidad digital.
 
 **Nuestra visión es tu visión.** Somos buenos en imaginar visiones que tú estás imaginando y haremos que esa visión se convierta en realidad. Y lo hacemos bien.
+
+### Identidad visual
+
+Estética futurista cian/violeta de la marca — las mismas imágenes están en
+`frontend/assets/images/` para usarlas en la app:
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/product-headphones-futuristic.jpg" alt="Auriculares futuristas con ondas holográficas"></td>
+    <td width="33%"><img src="docs/images/product-smartwatch-futuristic.jpg" alt="Smartwatch futurista con interfaz holográfica"></td>
+    <td width="33%"><img src="docs/images/product-sneakers-futuristic.jpg" alt="Zapatillas futuristas con suela luminosa"></td>
+  </tr>
+</table>
 
 ---
 
