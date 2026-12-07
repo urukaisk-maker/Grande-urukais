@@ -86,7 +86,9 @@ else
   ok ".env.production ya existe — se respeta tal cual"
 fi
 
-if grep -q "change-me" "$ENV_FILE"; then
+# Only check real assignments, not comments (the example file mentions
+# "change-me" in its instructions).
+if grep -v '^[[:space:]]*#' "$ENV_FILE" | grep -q "change-me"; then
   die "Quedan valores 'change-me…' en .env.production. Edítalos antes de desplegar."
 fi
 
