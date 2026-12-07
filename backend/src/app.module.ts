@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import config from './config/env.config';
+import config, { configValidationSchema } from './config/env.config';
 import { DatabaseModule } from './database/database.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { AddressesModule } from './modules/addresses/addresses.module';
@@ -20,6 +20,10 @@ import { AllExceptionsFilter } from './common/filters/http-exception.filter';
     ConfigModule.forRoot({
       isGlobal: true,
       load: [config],
+      // Fail fast at boot if required env vars (DATABASE_URL, JWT secrets…)
+      // are missing or invalid — instead of silently falling back to defaults.
+      validationSchema: configValidationSchema,
+      validationOptions: { allowUnknown: true, abortEarly: false },
     }),
     DatabaseModule,
     AuthModule,

@@ -10,6 +10,7 @@ import '../../../cart/presentation/bloc/cart_event.dart';
 import '../../../cart/presentation/bloc/cart_state.dart';
 import '../../../cart/presentation/pages/cart_screen.dart';
 import '../../../reviews/data/repositories/reviews_repository.dart';
+import '../../../../config/constants.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   final String productId;
@@ -159,7 +160,7 @@ class _ProductContent extends StatelessWidget {
                         return ClipRRect(
                           borderRadius: BorderRadius.circular(12),
                           child: Image.network(
-                            'http://localhost:3000${images[index].url}',
+                            ApiConstants.resolveImageUrl(images[index].url),
                             fit: BoxFit.cover,
                             errorBuilder: (_, __, ___) => const Center(child: Icon(Icons.image_not_supported)),
                           ),

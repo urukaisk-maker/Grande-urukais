@@ -19,7 +19,8 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: config.get<string>('app.jwt.secret') || 'change-me-min-32-chars-please!!!!!',
+      // No hardcoded fallback: env validation guarantees a >=32-char secret.
+      secretOrKey: config.get<string>('app.jwt.secret') as string,
     });
   }
 

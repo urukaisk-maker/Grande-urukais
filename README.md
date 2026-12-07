@@ -71,13 +71,31 @@ urukais-klick/
 - Flutter 3.x
 - Git
 
-### Levantar servicios locales
+### Levantar servicios locales (solo infraestructura)
 
 ```bash
-docker-compose up -d
+docker compose -f docker-compose.yml up -d
 ```
 
 Eso inicia PostgreSQL, Redis y RabbitMQ localmente.
+
+### Despliegue completo en Garuda Linux (Docker Compose)
+
+Pila completa en tu máquina — PostgreSQL + backend (:3000) + admin (:3001):
+
+```bash
+# Garuda/Arch, una sola vez:
+sudo pacman -S --needed docker docker-compose
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER"   # y reinicia la sesión
+
+git pull
+./scripts/deploy-garuda.sh --seed   # genera .env.production con secretos seguros
+```
+
+Guía completa en [DEPLOY.md](DEPLOY.md). Para desarrollo sin Docker usa los
+comandos de las secciones siguientes (backend en :3000, admin con
+`cd admin && npm run dev` en :3001).
 
 ### Backend
 

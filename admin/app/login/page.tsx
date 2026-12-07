@@ -85,11 +85,16 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div className="mt-6 p-4 bg-gray-50 rounded-lg text-sm text-gray-600">
-            <p className="font-medium text-gray-700 mb-1">Usuario demo:</p>
-            <p>Email: admin@urukaisklick.com</p>
-            <p>Password: admin123</p>
-          </div>
+          {/* Demo credentials are only shown for local development —
+              never against a real (non-localhost) API URL. */}
+          {(!process.env.NEXT_PUBLIC_API_URL ||
+            process.env.NEXT_PUBLIC_API_URL.includes('localhost')) && (
+            <div className="mt-6 p-4 bg-gray-50 rounded-lg text-sm text-gray-600">
+              <p className="font-medium text-gray-700 mb-1">Usuario demo (solo desarrollo):</p>
+              <p>Email: admin@urukaisklick.com</p>
+              <p>Password: admin123</p>
+            </div>
+          )}
         </div>
       </div>
     </div>
