@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --background: 250 250 252;
-  --foreground: 17 17 27;
+  --background: 2 6 23;
+  --foreground: 241 245 249;
+  color-scheme: dark;
 }
 
 * {
@@ -12,8 +13,8 @@
 }
 
 body {
-  background-color: rgb(250 250 252);
-  color: rgb(17 17 27);
+  background-color: rgb(2 6 23);
+  color: rgb(241 245 249);
   font-family: system-ui, -apple-system, sans-serif;
 }
 

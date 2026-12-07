@@ -35,39 +35,39 @@ export default function ReviewsPage() {
   return (
     <AdminLayout>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Reseñas</h1>
-        <p className="text-gray-500 mt-1">{reviews.length} reseñas en total</p>
+        <h1 className="text-2xl font-bold text-slate-100">Reseñas</h1>
+        <p className="text-slate-400 mt-1">{reviews.length} reseñas en total</p>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 shadow-[0_0_24px_rgba(34,211,238,0.06)] backdrop-blur overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" />
+            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-cyan-400" />
           </div>
         ) : reviews.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-64 text-gray-400">
+          <div className="flex flex-col items-center justify-center h-64 text-slate-400">
             <Star className="w-12 h-12 mb-3" />
             <p>No hay reseñas</p>
           </div>
         ) : (
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
+            <thead className="bg-slate-800/60 border-b border-slate-800">
               <tr>
-                <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Producto</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Usuario</th>
-                <th className="text-center px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Valoración</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Comentario</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Fecha</th>
-                <th className="text-right px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Acción</th>
+                <th className="text-left px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Producto</th>
+                <th className="text-left px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Usuario</th>
+                <th className="text-center px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Valoración</th>
+                <th className="text-left px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Comentario</th>
+                <th className="text-left px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Fecha</th>
+                <th className="text-right px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Acción</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-800">
               {reviews.map((review) => (
-                <tr key={review.id} className="hover:bg-gray-50 transition">
-                  <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                <tr key={review.id} className="hover:bg-slate-800/50 transition">
+                  <td className="px-6 py-4 text-sm font-medium text-slate-100">
                     {review.product?.name || '—'}
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-600">
+                  <td className="px-6 py-4 text-sm text-slate-300">
                     {review.user ? `${review.user.firstName} ${review.user.lastName}` : '—'}
                   </td>
                   <td className="px-6 py-4 text-center">
@@ -75,19 +75,19 @@ export default function ReviewsPage() {
                       {[1, 2, 3, 4, 5].map((n) => (
                         <Star
                           key={n}
-                          className={`w-4 h-4 ${n <= review.rating ? 'text-amber-400 fill-amber-400' : 'text-gray-200'}`}
+                          className={`w-4 h-4 ${n <= review.rating ? 'text-amber-400 fill-amber-400' : 'text-slate-700'}`}
                         />
                       ))}
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-600 max-w-xs truncate">
+                  <td className="px-6 py-4 text-sm text-slate-300 max-w-xs truncate">
                     {review.comment || '—'}
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-500">{formatDate(review.createdAt)}</td>
+                  <td className="px-6 py-4 text-sm text-slate-400">{formatDate(review.createdAt)}</td>
                   <td className="px-6 py-4 text-right">
                     <button
                       onClick={() => handleDelete(review.id)}
-                      className="text-gray-400 hover:text-red-600 transition"
+                      className="text-slate-400 hover:text-rose-300 transition"
                     >
                       <Trash2 className="w-5 h-5" />
                     </button>
