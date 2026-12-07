@@ -20,143 +20,177 @@ async function main() {
   await prisma.product.deleteMany();
   await prisma.category.deleteMany();
 
-  // ─── Catalog: libro y proyectos de Urukais ──────────
-  // Catálogo adaptado al ecosistema real (antes: productos genéricos).
-  // Todo es gratuito/abierto (precio 0). Las imágenes son las generadas
-  // para Urukais.com, servidas desde el repo público vía raw.githubusercontent.
+  // ─── Catalog: libro, proyectos y comunidad de Urukais ──
+  // Catálogo ampliado: 6 categorías y 17 productos, todo gratuito/abierto
+  // (precio 0, stock digital). Las imágenes son las generadas para
+  // Urukais.com, servidas desde el repo público vía raw.githubusercontent.
   const IMG =
     'https://raw.githubusercontent.com/urukaisk-maker/Grande-urukais/main/urukaiscom/public/img';
 
   const categories = await Promise.all([
     prisma.category.create({
-      data: {
-        name: 'Libro',
-        slug: 'libro',
-        imageUrl: `${IMG}/book-art.jpg`,
-      },
+      data: { name: 'Libro', slug: 'libro', imageUrl: `${IMG}/book-art.jpg` },
     }),
     prisma.category.create({
-      data: {
-        name: 'Proyectos',
-        slug: 'proyectos',
-        imageUrl: `${IMG}/project-pardo.jpg`,
-      },
+      data: { name: 'Proyectos', slug: 'proyectos', imageUrl: `${IMG}/project-pardo.jpg` },
     }),
     prisma.category.create({
-      data: {
-        name: 'Experimentos',
-        slug: 'experimentos',
-        imageUrl: `${IMG}/hero-city.jpg`,
-      },
+      data: { name: 'Herramientas IA', slug: 'herramientas-ia', imageUrl: `${IMG}/project-colmena.jpg` },
+    }),
+    prisma.category.create({
+      data: { name: 'Recursos del libro', slug: 'recursos-del-libro', imageUrl: `${IMG}/recurso-diagramas.jpg` },
+    }),
+    prisma.category.create({
+      data: { name: 'Gaming', slug: 'gaming', imageUrl: `${IMG}/project-mando.jpg` },
+    }),
+    prisma.category.create({
+      data: { name: 'Comunidad', slug: 'comunidad', imageUrl: `${IMG}/comunidad-newsletter.jpg` },
     }),
   ]);
 
   console.log(`  ✅ ${categories.length} categorías creadas`);
 
-  // ─── Products ────────────────────────────────────────
+  // Índices: 0 Libro · 1 Proyectos · 2 Herramientas IA ·
+  //          3 Recursos del libro · 4 Gaming · 5 Comunidad
+  const P = (
+    name: string,
+    description: string,
+    categoryIndex: number,
+    image: string,
+    extra?: Partial<Prisma.ProductCreateInput>,
+  ): Prisma.ProductCreateInput => ({
+    name,
+    description,
+    price: 0,
+    stock: 9999,
+    isActive: true,
+    category: { connect: { id: categories[categoryIndex].id } },
+    images: { create: [{ url: `${IMG}/${image}`, order: 0 }] },
+    ...extra,
+  });
+
   const products: Prisma.ProductCreateInput[] = [
-    {
-      name: 'El libro del desarrollador web',
-      description:
-        'Manual abierto en español: 38 capítulos en 7 niveles, 38 ejercicios con solución comentada, 7 proyectos guiados, 5 retos semanales y 32 diagramas. Gratis, sin registro y con código que puedes ejecutar. Léelo en https://libro.urukais.com',
-      price: 0,
-      stock: 9999,
-      isActive: true,
-      category: { connect: { id: categories[0].id } },
-      images: {
-        create: [{ url: `${IMG}/book-art.jpg`, order: 0 }],
+    // ── Libro ──────────────────────────────────────────
+    P(
+      'El libro del desarrollador web',
+      'Manual abierto en español: 38 capítulos en 7 niveles, 38 ejercicios con solución comentada, 7 proyectos guiados, 5 retos semanales y 32 diagramas. Gratis, sin registro y con código que puedes ejecutar. Léelo en https://libro.urukais.com',
+      0,
+      'book-art.jpg',
+      {
+        variants: {
+          create: [
+            { sku: 'LIBRO-WEB', size: 'Digital · Leer online', stock: 9999, priceAdjustment: 0, isActive: true },
+            { sku: 'LIBRO-GITHUB', size: 'Digital · Código (MIT)', stock: 9999, priceAdjustment: 0, isActive: true },
+          ],
+        },
       },
-      variants: {
-        create: [
-          { sku: 'LIBRO-WEB', size: 'Digital · Leer online', stock: 9999, priceAdjustment: 0, isActive: true },
-          { sku: 'LIBRO-GITHUB', size: 'Digital · Código (MIT)', stock: 9999, priceAdjustment: 0, isActive: true },
-        ],
-      },
-    },
-    {
-      name: 'Pardo Agenda',
-      description:
-        'Agenda personal con mascota virtual: diario, hábitos, notas y organización diaria. Tu constancia alimenta a Pardo. Pruébala en https://pardo-agenda.vercel.app/',
-      price: 0,
-      stock: 9999,
-      isActive: true,
-      category: { connect: { id: categories[1].id } },
-      images: {
-        create: [{ url: `${IMG}/project-pardo.jpg`, order: 0 }],
-      },
-    },
-    {
-      name: 'La Colmena',
-      description:
-        'Catálogo abierto de herramientas para agentes de IA: 117 fichas con categorías, licencia, estrellas y búsqueda. https://la-colmena-beige.vercel.app/',
-      price: 0,
-      stock: 9999,
-      isActive: true,
-      category: { connect: { id: categories[1].id } },
-      images: {
-        create: [{ url: `${IMG}/project-colmena.jpg`, order: 0 }],
-      },
-    },
-    {
-      name: 'Urukais Music',
-      description:
-        'Laboratorio de audio en la web: explorador de APIs musicales con reproductor, menús desplegables y blog técnico sobre audio y MIDI. https://thriving-otter-cc1e25.netlify.app/',
-      price: 0,
-      stock: 9999,
-      isActive: true,
-      category: { connect: { id: categories[1].id } },
-      images: {
-        create: [{ url: `${IMG}/project-music.jpg`, order: 0 }],
-      },
-    },
-    {
-      name: 'Experiencia El Niño',
-      description:
-        'Una experiencia gamer para un cumpleaños: misiones, reproductor y sorpresas. https://plataforma-el-ni-o.vercel.app/',
-      price: 0,
-      stock: 9999,
-      isActive: true,
-      category: { connect: { id: categories[2].id } },
-      images: {
-        create: [{ url: `${IMG}/project-nino.jpg`, order: 0 }],
-      },
-    },
-    {
-      name: 'Centro de Mando Gamer',
-      description:
-        'Panel de control gamer con Vite y Module Federation (micro-frontend). Código abierto en https://github.com/urukaisk-maker/centro-mando-gamer-el-nino',
-      price: 0,
-      stock: 9999,
-      isActive: true,
-      category: { connect: { id: categories[2].id } },
-      images: {
-        create: [{ url: `${IMG}/project-mando.jpg`, order: 0 }],
-      },
-    },
-    {
-      name: 'Portfolio de Urukais',
-      description:
-        'Otros proyectos: GameVerse, Klick Social y sitios de salud y seguridad. https://urukais-portafolio.vercel.app/',
-      price: 0,
-      stock: 9999,
-      isActive: true,
-      category: { connect: { id: categories[1].id } },
-      images: {
-        create: [{ url: `${IMG}/workspace.jpg`, order: 0 }],
-      },
-    },
-    {
-      name: 'Urukais Klick',
-      description:
-        'Esta misma tienda: el panel de administración y la API que estás usando. Construida con NestJS, Next.js, Flutter y PostgreSQL, con el código a la vista en https://github.com/urukaisk-maker/Grande-urukais',
-      price: 0,
-      stock: 9999,
-      isActive: true,
-      category: { connect: { id: categories[1].id } },
-      images: {
-        create: [{ url: `${IMG}/hero-city.jpg`, order: 0 }],
-      },
-    },
+    ),
+
+    // ── Proyectos ──────────────────────────────────────
+    P(
+      'Pardo Agenda',
+      'Agenda personal con mascota virtual: diario, hábitos, notas y organización diaria. Tu constancia alimenta a Pardo. Pruébala en https://pardo-agenda.vercel.app/',
+      1,
+      'project-pardo.jpg',
+    ),
+    P(
+      'Urukais Music',
+      'Laboratorio de audio en la web: explorador de APIs musicales con reproductor, menús desplegables y blog técnico sobre audio y MIDI. https://thriving-otter-cc1e25.netlify.app/',
+      1,
+      'project-music.jpg',
+    ),
+    P(
+      'Portfolio de Urukais',
+      'Otros proyectos: GameVerse, Klick Social y sitios de salud y seguridad. https://urukais-portafolio.vercel.app/',
+      1,
+      'workspace.jpg',
+    ),
+    P(
+      'GameVerse',
+      'Universo de videojuegos de Urukais, presentado en el portfolio: proyectos personales construidos a mano, jugando y programando. Míralo en https://urukais-portafolio.vercel.app/',
+      1,
+      'project-gameverse.jpg',
+    ),
+    P(
+      'Klick Social',
+      'La cara social del portfolio de Urukais: proyectos de comunidad y plataformas web. https://urukais-portafolio.vercel.app/',
+      1,
+      'project-social.jpg',
+    ),
+    P(
+      'Urukais Klick',
+      'Esta misma tienda: el panel de administración y la API que estás usando. Construida con NestJS, Next.js, Flutter y PostgreSQL, con el código a la vista en https://github.com/urukaisk-maker/Grande-urukais',
+      1,
+      'hero-city.jpg',
+    ),
+
+    // ── Herramientas IA ────────────────────────────────
+    P(
+      'La Colmena',
+      'Catálogo abierto de herramientas para agentes de IA: 117 fichas con categorías, licencia, estrellas y búsqueda. https://la-colmena-beige.vercel.app/',
+      2,
+      'project-colmena.jpg',
+    ),
+    P(
+      'Kit de inicio para agentes IA',
+      'Selección curada de las fichas mejor valoradas de La Colmena para empezar a trabajar con agentes de IA: qué hace cada herramienta, su licencia y el enlace directo. Catálogo completo en https://la-colmena-beige.vercel.app/',
+      2,
+      'kit-agentes.jpg',
+    ),
+
+    // ── Recursos del libro ─────────────────────────────
+    P(
+      'Ejercicios con solución comentada',
+      'Los 38 ejercicios del libro del desarrollador web, cada uno con su solución comentada paso a paso para aprender de verdad. Gratis en https://libro.urukais.com',
+      3,
+      'recurso-ejercicios.jpg',
+    ),
+    P(
+      '7 proyectos guiados',
+      'Los 7 proyectos completos del libro, construidos paso a paso de principio a fin, con todo el código listo para ejecutar y modificar. https://libro.urukais.com',
+      3,
+      'recurso-guiados.jpg',
+    ),
+    P(
+      'Retos semanales',
+      'Los 5 retos semanales del libro para entrenar lo aprendido: pequeños desafíos con solución comentada. https://libro.urukais.com',
+      3,
+      'recurso-retos.jpg',
+    ),
+    P(
+      'Diagramas del libro',
+      'Los 32 diagramas del libro: mapas visuales de cada nivel, del primer «hola mundo» a los patrones avanzados. https://libro.urukais.com',
+      3,
+      'recurso-diagramas.jpg',
+    ),
+
+    // ── Gaming ─────────────────────────────────────────
+    P(
+      'Experiencia El Niño',
+      'Una experiencia gamer para un cumpleaños: misiones, reproductor y sorpresas. https://plataforma-el-ni-o.vercel.app/',
+      4,
+      'project-nino.jpg',
+    ),
+    P(
+      'Centro de Mando Gamer',
+      'Panel de control gamer con Vite y Module Federation (micro-frontend). Código abierto en https://github.com/urukaisk-maker/centro-mando-gamer-el-nino',
+      4,
+      'project-mando.jpg',
+    ),
+
+    // ── Comunidad ──────────────────────────────────────
+    P(
+      'Newsletter de Urukais',
+      'Cartas del taller abierto: novedades del libro y de los proyectos, sin humo y sin spam. Apúntate en https://urukais.com',
+      5,
+      'comunidad-newsletter.jpg',
+    ),
+    P(
+      'GitHub de Urukais',
+      'Todo el código abierto de Urukais: el libro, las apps y los experimentos, con el código a la vista. https://github.com/urukaisk-maker',
+      5,
+      'project-github.jpg',
+    ),
   ];
 
   for (const product of products) {
