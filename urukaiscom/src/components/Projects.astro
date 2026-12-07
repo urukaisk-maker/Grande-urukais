@@ -34,7 +34,7 @@ const icons: Record<ProjectCategory, string> = {
     <div class="grid">
       {
         projects.map((p) => (
-          <article class="card glass" data-category={p.category} data-reveal>
+          <article class="card glass spotlight" data-category={p.category} data-reveal>
             <div class:list={['card-art', `bg-${p.gradient}`]}>
               {p.image ? (
                 <img class="card-img" src={p.image} alt={`Imagen futurista del proyecto ${p.name}`} loading="lazy" />
@@ -68,7 +68,7 @@ const icons: Record<ProjectCategory, string> = {
     <ul class="more-list">
       {
         moreProjects.map((m) => (
-          <li class="glass" data-reveal>
+          <li class="glass spotlight" data-reveal>
             <div>
               <p class="font-mono2 more-label">{m.label}</p>
               <h4 class="font-display">{m.name}</h4>
@@ -88,6 +88,17 @@ const icons: Record<ProjectCategory, string> = {
 </section>
 
 <script>
+  // Spotlight: el resplandor sigue al cursor dentro de cada tarjeta
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('.spotlight').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter');
   const cards = document.querySelectorAll<HTMLElement>('.card');
   filterBtns.forEach((btn) =>

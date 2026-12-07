@@ -67,7 +67,20 @@ body {
   -webkit-backdrop-filter: blur(14px);
 }
 
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  box-shadow: 0 0 12px rgb(34 211 238 / 0.6);
+}
+
 .btn-primary {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -79,6 +92,21 @@ body {
   background: linear-gradient(90deg, #06b6d4, #7c3aed);
   box-shadow: 0 10px 30px rgb(124 58 237 / 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -90%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+.btn-primary:hover::after {
+  left: 135%;
 }
 .btn-primary:hover {
   filter: brightness(1.12);
@@ -173,4 +201,32 @@ body {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Spotlight: resplandor que sigue al cursor en tarjetas */
+.spotlight {
+  position: relative;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(34 211 238 / 0.13),
+    rgb(139 92 246 / 0.07) 45%,
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+.spotlight > * {
+  position: relative;
+  z-index: 1;
 }

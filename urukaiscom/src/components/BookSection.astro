@@ -32,7 +32,7 @@ const bookData = JSON.stringify(
           </a>
         </div>
       </div>
-      <div class="progress-card glass" aria-live="polite">
+      <div class="progress-card glass spotlight" aria-live="polite">
         <p class="font-mono2 progress-label">Tu ruta de lectura</p>
         <p class="progress-big font-display"><span id="read-count">0</span><span class="progress-total">/{totalChapters}</span></p>
         <div class="progress-bar" role="progressbar" aria-label="Capítulos leídos" aria-valuemin="0" aria-valuemax={totalChapters} aria-valuenow="0" id="progress-bar">
@@ -79,7 +79,7 @@ const bookData = JSON.stringify(
 
     {
       bookLevels.map((level, idx) => (
-        <article class="level-panel glass" data-panel={level.id} hidden={idx !== 0}>
+        <article class="level-panel glass spotlight" data-panel={level.id} hidden={idx !== 0}>
           <header>
             <h3 class="font-display">Nivel {level.id} · {level.name}</h3>
             <p>{level.tagline}</p>
@@ -103,7 +103,7 @@ const bookData = JSON.stringify(
       ))
     }
 
-    <aside class="newsletter glass" data-reveal>
+    <aside class="newsletter glass spotlight" data-reveal>
       <div>
         <h3 class="font-display">Un capítulo explicado al mes</h3>
         <p>La newsletter de Urukais-Klick: una idea del libro, un proyecto y cero spam. Empieza con el capítulo 1.</p>
@@ -361,8 +361,14 @@ const bookData = JSON.stringify(
     right: 4%;
     height: 3px;
     border-radius: 9999px;
-    background: linear-gradient(90deg, var(--cyan), var(--violet));
-    opacity: 0.45;
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--cyan));
+    background-size: 200% 100%;
+    opacity: 0.55;
+    animation: roadmap-flow 4s linear infinite;
+  }
+  @keyframes roadmap-flow {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
   }
   .node {
     position: relative;
