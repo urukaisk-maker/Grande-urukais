@@ -127,8 +127,11 @@ if $SEED; then
   info "Insertando datos iniciales (seed)"
   # The production image ships Prisma (migrate deploy) but not ts-node, so the
   # seed runs in a throwaway container with ts-node installed on the fly.
-  docker compose -f "$COMPOSE_FILE" --env-file "$ENV_FILE" run --rm backend \
-    sh -c 'npm install --no-save --ignore-scripts ts-node@10.9.2 typescript@5.5.4 >/dev/null 2>&1 && npx prisma db seed'
+  # It must run as root: the image's node_modules is owned by root, so the
+  # default `node` user cannot install ts-node (EACCES) and the seed silently
+  # never runs — no admin user is created and login is impossible.
+  docker compose -f "$COMPOSE_FILE" --env-file "$ENV_FILE" run --rm --user root backend \
+    sh -c 'npm install --no-save --loglevel=error ts-node@10.9.2 typescript@5.5.4 && npx prisma db seed'
   ok "Seed aplicado"
 fi
 

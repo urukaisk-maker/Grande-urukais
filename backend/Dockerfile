@@ -25,6 +25,9 @@ WORKDIR /app
 
 COPY package*.json ./
 COPY prisma ./prisma/
+# tsconfig is needed so ts-node (used by `prisma db seed`) compiles the seed
+# with the project's compiler options inside the production image.
+COPY tsconfig.json ./tsconfig.json
 
 # `prisma` is a runtime dependency (see package.json) so that
 # `prisma migrate deploy` works in the production image.
