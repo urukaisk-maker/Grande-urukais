@@ -36,6 +36,7 @@ const {
   </head>
   <body>
     <div id="scroll-progress" aria-hidden="true"></div>
+    <div id="cursor-glow" aria-hidden="true"></div>
     <slot />
     <script>
       // Reveal on scroll (sin JS el contenido sigue visible por CSS si el
@@ -63,6 +64,59 @@ const {
       };
       addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+
+
+      // ── Brillo global que sigue al cursor (lerp suave) ──
+      const finePointer = matchMedia('(pointer: fine)').matches;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const glow = document.getElementById('cursor-glow');
+      if (glow && finePointer && !reduced) {
+        let tx = innerWidth / 2;
+        let ty = innerHeight / 2;
+        let cx = tx;
+        let cy = ty;
+        let glowRunning = false;
+        const glowTick = () => {
+          cx += (tx - cx) * 0.12;
+          cy += (ty - cy) * 0.12;
+          glow.style.transform = `translate3d(${cx - 270}px, ${cy - 270}px, 0)`;
+          if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) {
+            requestAnimationFrame(glowTick);
+          } else {
+            glowRunning = false;
+          }
+        };
+        addEventListener(
+          'mousemove',
+          (e) => {
+            tx = e.clientX;
+            ty = e.clientY;
+            glow.classList.add('is-on');
+            if (!glowRunning) {
+              glowRunning = true;
+              requestAnimationFrame(glowTick);
+            }
+          },
+          { passive: true },
+        );
+      }
+
+      // ── Botones magnéticos: se acercan al cursor ──
+      if (finePointer && !reduced) {
+        document.querySelectorAll<HTMLElement>('.btn-primary').forEach((btn) => {
+          btn.addEventListener('mousemove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const x = e.clientX - r.left - r.width / 2;
+            const y = e.clientY - r.top - r.height / 2;
+            btn.style.transition = 'transform 0.15s ease-out';
+            btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+            btn.style.transform = '';
+          });
+        });
+      }
 
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', reveal);

@@ -230,3 +230,28 @@ body {
   position: relative;
   z-index: 1;
 }
+
+/* Brillo global que sigue al cursor (2ª ronda de efectos) */
+#cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 540px;
+  height: 540px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(
+    circle,
+    rgb(34 211 238 / 0.13),
+    rgb(139 92 246 / 0.09) 42%,
+    transparent 66%
+  );
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+#cursor-glow.is-on {
+  opacity: 1;
+}

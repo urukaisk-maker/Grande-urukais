@@ -80,6 +80,8 @@ import { bookStats } from '../data/book';
     height: 100%;
     object-fit: cover;
     opacity: 0.32;
+    transform: scale(1.08);
+    will-change: transform;
   }
   .hero-shade {
     position: absolute;
@@ -401,6 +403,22 @@ import { bookStats } from '../data/book';
       resize();
       addEventListener('resize', resize);
     }
+  }
+
+
+  // ── Parallax suave del fondo del hero al hacer scroll ──
+  const heroBg = document.querySelector<HTMLElement>('.hero-bg');
+  if (heroBg && !reducedMotion) {
+    addEventListener(
+      'scroll',
+      () => {
+        const y = scrollY;
+        if (y < innerHeight * 1.2) {
+          heroBg.style.transform = `translateY(${y * 0.22}px) scale(1.08)`;
+        }
+      },
+      { passive: true },
+    );
   }
 
   // ── El libro 3D sigue al ratón (inclinación suave) ──
