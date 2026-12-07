@@ -130,8 +130,11 @@ if $SEED; then
   # It must run as root: the image's node_modules is owned by root, so the
   # default `node` user cannot install ts-node (EACCES) and the seed silently
   # never runs — no admin user is created and login is impossible.
+  # Invoke ts-node directly instead of `prisma db seed`: Prisma's seed runner
+  # spawns `ts-node` by name and fails with ENOENT when node_modules/.bin is
+  # not on PATH inside the container. seed.ts is standalone (own PrismaClient).
   docker compose -f "$COMPOSE_FILE" --env-file "$ENV_FILE" run --rm --user root backend \
-    sh -c 'npm install --no-save --loglevel=error ts-node@10.9.2 typescript@5.5.4 && npx prisma db seed'
+    sh -c 'npm install --no-save --loglevel=error ts-node@10.9.2 typescript@5.5.4 && ./node_modules/.bin/ts-node prisma/seed.ts'
   ok "Seed aplicado"
 fi
 
