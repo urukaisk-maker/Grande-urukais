@@ -35,6 +35,7 @@ const {
     />
   </head>
   <body>
+    <div id="scroll-progress" aria-hidden="true"></div>
     <slot />
     <script>
       // Reveal on scroll (sin JS el contenido sigue visible por CSS si el
@@ -54,6 +55,15 @@ const {
         );
         document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
       };
+      const progress = document.getElementById('scroll-progress');
+      const onScroll = () => {
+        if (!progress) return;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        progress.style.width = max > 0 ? `${(scrollY / max) * 100}%` : '0%';
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', reveal);
       } else {
