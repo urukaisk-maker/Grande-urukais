@@ -99,6 +99,8 @@ export class AdminService {
         orderBy: { createdAt: 'desc' },
         include: {
           category: true,
+          // Primera imagen para la miniatura del panel (antes solo venía el contador)
+          images: { orderBy: { order: 'asc' }, take: 1 },
           _count: { select: { images: true, variants: true, reviews: true } },
         },
       }),
