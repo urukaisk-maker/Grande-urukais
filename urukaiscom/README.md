@@ -51,7 +51,24 @@ public/
 - El progreso de lectura se guarda solo en el navegador del visitante
   (`localStorage`, clave `urukais-book-progress-v1`), sin backend.
 
+## Despliegue (Docker)
+
+El sitio es estático (`dist/`); en producción lo sirve **nginx** desde el
+`Dockerfile` de esta carpeta:
+
+```bash
+# Opción A — con la pila completa de Urukais Klick (recomendado en Garuda):
+cd .. && ./scripts/deploy-garuda.sh          # levanta todo, incluido este sitio en :4321
+
+# Opción B — solo el sitio:
+docker build -t urukaiscom .
+docker run -d -p 4321:80 --name urukaiscom urukaiscom
+```
+
+Configuración nginx en `nginx.conf` (gzip, caché larga para `/_astro/`,
+fallback SPA). Puerto configurable con `URUKAISCOM_PORT` en el
+`.env.production` raíz.
+
 ## Pendiente (fase siguiente)
 
-- Portada final del libro y covers de proyecto definitivas (hoy: CSS + iconos SVG).
-- Despliegue: sitio estático (`dist/`) en el VPS/Garuda o en cualquier hosting estático.
+- Portada final del libro más fina (hoy: CSS + arte generado) y covers de proyecto definitivas cuando existan capturas reales.
