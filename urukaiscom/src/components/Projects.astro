@@ -99,6 +99,27 @@ const icons: Record<ProjectCategory, string> = {
     });
   }
 
+  const finePointerForTilt =
+    matchMedia('(pointer: fine)').matches &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Inclinación 3D de las tarjetas al pasar el cursor
+  if (finePointerForTilt) {
+    document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transition = 'transform 0.12s ease-out, box-shadow 0.25s ease, border-color 0.25s ease';
+        card.style.transform = `rotateY(${px * 9}deg) rotateX(${-py * 7}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease';
+        card.style.transform = '';
+      });
+    });
+  }
+
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter');
   const cards = document.querySelectorAll<HTMLElement>('.card');
   filterBtns.forEach((btn) =>
@@ -165,13 +186,16 @@ const icons: Record<ProjectCategory, string> = {
   .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    perspective: 1100px;
     gap: 1.4rem;
     margin-bottom: 4rem;
   }
   .card {
     border-radius: 1.4rem;
     overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.3s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
   .card:hover {
     transform: translateY(-6px);
