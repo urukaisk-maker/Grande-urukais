@@ -51,7 +51,14 @@ const facts = [
         </p>
       </div>
 
-      <dl class="facts glass" data-reveal>
+      <div class="side" data-reveal>
+        <img
+          class="about-img"
+          src="/img/workspace.jpg"
+          alt="Escritorio de desarrollo de noche con dos monitores, teclado retroiluminado y un perro durmiendo en la alfombra"
+          loading="lazy"
+        />
+        <dl class="facts glass">
         {
           facts.map((f) => (
             <div class="fact">
@@ -62,7 +69,8 @@ const facts = [
             </div>
           ))
         }
-      </dl>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -107,6 +115,18 @@ const facts = [
   }
   .aside-note {
     font-size: 0.95rem;
+  }
+  .side {
+    display: grid;
+    gap: 1.2rem;
+  }
+  .about-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 1.4rem;
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 44px rgb(0 0 0 / 0.45);
   }
   .facts {
     border-radius: 1.4rem;

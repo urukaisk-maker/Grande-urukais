@@ -16,6 +16,7 @@ export interface Project {
   lesson: string;
   bookLink?: string;
   gradient: string;
+  image?: string;
 }
 
 export const projectFilters: { id: ProjectCategory | 'todos'; label: string }[] = [
@@ -37,6 +38,7 @@ export const projects: Project[] = [
     tags: ['Productividad', 'Juego'],
     lesson: 'Hábitos en curso, un poco cada día.',
     gradient: 'from-cyan-500/40 via-sky-600/20 to-violet-600/40',
+    image: '/img/project-pardo.jpg',
   },
   {
     name: 'La Colmena',
@@ -48,6 +50,7 @@ export const projects: Project[] = [
     tags: ['Datos', 'Búsqueda', 'IA'],
     lesson: '117 fichas abiertas, sin registro.',
     gradient: 'from-amber-500/40 via-orange-600/20 to-violet-600/40',
+    image: '/img/project-colmena.jpg',
   },
   {
     name: 'Urukais Music',
@@ -59,6 +62,7 @@ export const projects: Project[] = [
     tags: ['Audio', 'APIs', 'MIDI'],
     lesson: 'Un laboratorio de audio en la web.',
     gradient: 'from-violet-500/40 via-fuchsia-600/20 to-cyan-500/40',
+    image: '/img/project-music.jpg',
   },
 ];
 
