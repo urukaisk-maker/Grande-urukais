@@ -10,6 +10,7 @@ import {
   Users,
   Star,
   LogOut,
+  Zap,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { logout } from '@/lib/utils';
@@ -27,9 +28,17 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-64 bg-white border-r border-gray-200 flex flex-col z-50">
-      <div className="h-16 flex items-center justify-center border-b border-gray-200">
-        <h1 className="text-xl font-bold text-primary-600">Urukais Klick</h1>
+    <aside className="fixed left-0 top-0 h-full w-64 bg-slate-950 border-r border-cyan-400/10 shadow-[4px_0_24px_rgba(0,0,0,0.25)] flex flex-col z-50">
+      <div className="h-16 flex items-center gap-3 px-5 border-b border-slate-800">
+        <div className="rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 p-2 shadow-lg shadow-violet-600/30">
+          <Zap className="h-5 w-5 text-white" fill="currentColor" />
+        </div>
+        <h1 className="text-lg font-extrabold tracking-tight text-white">
+          Urukais{' '}
+          <span className="bg-gradient-to-r from-cyan-300 to-violet-400 bg-clip-text text-transparent">
+            Klick
+          </span>
+        </h1>
       </div>
 
       <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
@@ -41,10 +50,10 @@ export default function Sidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all',
                 active
-                  ? 'bg-primary-50 text-primary-700'
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                  ? 'bg-gradient-to-r from-cyan-500/20 to-violet-600/20 text-cyan-200 shadow-[inset_0_0_0_1px_rgba(34,211,238,0.25)]'
+                  : 'text-slate-400 hover:bg-slate-800/70 hover:text-white'
               )}
             >
               <Icon className="w-5 h-5" />
@@ -54,10 +63,10 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <div className="p-4 border-t border-gray-200">
+      <div className="p-4 border-t border-slate-800">
         <button
           onClick={logout}
-          className="flex items-center gap-3 px-3 py-2.5 w-full rounded-lg text-sm font-medium text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors"
+          className="flex items-center gap-3 px-3 py-2.5 w-full rounded-lg text-sm font-medium text-slate-400 hover:bg-rose-500/10 hover:text-rose-300 transition-colors"
         >
           <LogOut className="w-5 h-5" />
           Cerrar sesión

@@ -26,9 +26,13 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgb(203 213 225);
+  background: rgb(124 58 237 / 0.55);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(148 163 184);
+  background: rgb(34 211 238 / 0.7);
+}
+
+::selection {
+  background: rgb(124 58 237 / 0.35);
 }

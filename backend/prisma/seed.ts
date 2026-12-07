@@ -232,7 +232,9 @@ async function main() {
     const hashedPassword = await bcrypt.hash(demoPassword, 10);
     const user = await prisma.user.upsert({
       where: { email: 'demo@urukaisklick.com' },
-      update: {},
+      // Re-running the seed with SEED_DEMO_PASSWORD set resets the password —
+      // handy for recovering access on your own deployment.
+      update: process.env.SEED_DEMO_PASSWORD ? { password: hashedPassword } : {},
       create: {
         email: 'demo@urukaisklick.com',
         password: hashedPassword,
@@ -251,7 +253,9 @@ async function main() {
     const adminPassword = await bcrypt.hash(adminPasswordValue, 10);
     const admin = await prisma.user.upsert({
       where: { email: 'admin@urukaisklick.com' },
-      update: {},
+      // Re-running the seed with SEED_ADMIN_PASSWORD set resets the admin
+      // password — handy for recovering access on your own deployment.
+      update: process.env.SEED_ADMIN_PASSWORD ? { password: adminPassword } : {},
       create: {
         email: 'admin@urukaisklick.com',
         password: adminPassword,
