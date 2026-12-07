@@ -4,6 +4,7 @@ import '../bloc/cart_bloc.dart';
 import '../bloc/cart_event.dart';
 import '../bloc/cart_state.dart';
 import '../../../checkout/presentation/pages/checkout_screen.dart';
+import '../../../../config/constants.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -47,7 +48,7 @@ class CartScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final item = cart.items[index];
                     final imageUrl = item.product.images.isNotEmpty
-                        ? 'http://localhost:3000${item.product.images.first.url}'
+                        ? ApiConstants.resolveImageUrl(item.product.images.first.url)
                         : null;
 
                     return Card(

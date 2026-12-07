@@ -24,9 +24,16 @@ export class StorageService implements OnModuleInit {
   constructor(private config: ConfigService) {}
 
   async onModuleInit() {
-    const accessKeyId = this.config.get<string>('AWS_ACCESS_KEY_ID');
-    const secretAccessKey = this.config.get<string>('AWS_SECRET_ACCESS_KEY');
-    this.bucket = this.config.get<string>('AWS_S3_BUCKET') || '';
+    const accessKeyId =
+      this.config.get<string>('app.aws.accessKeyId') ||
+      this.config.get<string>('AWS_ACCESS_KEY_ID');
+    const secretAccessKey =
+      this.config.get<string>('app.aws.secretAccessKey') ||
+      this.config.get<string>('AWS_SECRET_ACCESS_KEY');
+    this.bucket =
+      this.config.get<string>('app.aws.bucket') ||
+      this.config.get<string>('AWS_S3_BUCKET') ||
+      '';
 
     if (!accessKeyId || !secretAccessKey || !this.bucket) {
       this.logger.warn('AWS credentials not set — S3 storage disabled');
@@ -56,13 +63,18 @@ export class StorageService implements OnModuleInit {
     const { getSignedUrl } = await import('@aws-sdk/s3-request-presigner');
 
     const key = `products/${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExtension}`;
-    const region = this.config.get<string>('AWS_REGION') || 'eu-west-1';
+    const region =
+      this.config.get<string>('app.aws.region') ||
+      this.config.get<string>('AWS_REGION') ||
+      'eu-west-1';
 
     const client = new S3Client({
       region,
       credentials: {
-        accessKeyId: this.config.get<string>('AWS_ACCESS_KEY_ID')!,
-        secretAccessKey: this.config.get<string>('AWS_SECRET_ACCESS_KEY')!,
+        accessKeyId: (this.config.get<string>('app.aws.accessKeyId') ||
+          this.config.get<string>('AWS_ACCESS_KEY_ID'))!,
+        secretAccessKey: (this.config.get<string>('app.aws.secretAccessKey') ||
+          this.config.get<string>('AWS_SECRET_ACCESS_KEY'))!,
       },
     });
 

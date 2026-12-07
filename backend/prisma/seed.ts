@@ -217,41 +217,57 @@ async function main() {
     console.log(`  ✅ Producto creado: ${created.name}`);
   }
 
-  // ─── Demo User (upsert — idempotent) ────────────────
-  const hashedPassword = await bcrypt.hash('password123', 10);
-  const user = await prisma.user.upsert({
-    where: { email: 'demo@urukaisklick.com' },
-    update: {},
-    create: {
-      email: 'demo@urukaisklick.com',
-      password: hashedPassword,
-      firstName: 'Usuario',
-      lastName: 'Demo',
-      role: 'CUSTOMER',
-      phone: '622311428',
-    },
-  });
+  // ─── Users (upsert — idempotent) ─────────────────────
+  // Passwords come from the environment. The well-known dev defaults are
+  // only used outside production; in production a user is only created when
+  // its SEED_*_PASSWORD variable is set, so a fresh deploy never ships with
+  // known credentials.
+  const isProduction = process.env.NODE_ENV === 'production';
+  const demoPassword =
+    process.env.SEED_DEMO_PASSWORD || (isProduction ? '' : 'password123');
+  const adminPasswordValue =
+    process.env.SEED_ADMIN_PASSWORD || (isProduction ? '' : 'admin123');
 
-  console.log(`  ✅ Usuario demo creado: ${user.email}`);
+  if (demoPassword) {
+    const hashedPassword = await bcrypt.hash(demoPassword, 10);
+    const user = await prisma.user.upsert({
+      where: { email: 'demo@urukaisklick.com' },
+      update: {},
+      create: {
+        email: 'demo@urukaisklick.com',
+        password: hashedPassword,
+        firstName: 'Usuario',
+        lastName: 'Demo',
+        role: 'CUSTOMER',
+        phone: '622311428',
+      },
+    });
+    console.log(`  ✅ Usuario demo creado: ${user.email}`);
+  } else {
+    console.log('  ⚠️  SEED_DEMO_PASSWORD no definida — usuario demo omitido');
+  }
 
-  // ─── Admin User ──────────────────────────────────────
-  const adminPassword = await bcrypt.hash('admin123', 10);
-  const admin = await prisma.user.upsert({
-    where: { email: 'admin@urukaisklick.com' },
-    update: {},
-    create: {
-      email: 'admin@urukaisklick.com',
-      password: adminPassword,
-      firstName: 'Admin',
-      lastName: 'Urukais',
-      role: 'ADMIN',
-    },
-  });
+  if (adminPasswordValue) {
+    const adminPassword = await bcrypt.hash(adminPasswordValue, 10);
+    const admin = await prisma.user.upsert({
+      where: { email: 'admin@urukaisklick.com' },
+      update: {},
+      create: {
+        email: 'admin@urukaisklick.com',
+        password: adminPassword,
+        firstName: 'Admin',
+        lastName: 'Urukais',
+        role: 'ADMIN',
+      },
+    });
+    console.log(`  ✅ Usuario admin creado: ${admin.email}`);
+  } else {
+    console.log(
+      '  ⚠️  SEED_ADMIN_PASSWORD no definida — usuario admin omitido (créalo con SEED_ADMIN_PASSWORD=... npm run prisma:seed)',
+    );
+  }
 
-  console.log(`  ✅ Usuario admin creado: ${admin.email}`);
   console.log('\n🎉 Seed completado!');
-  console.log('   Demo: demo@urukaisklick.com / password123');
-  console.log('   Admin: admin@urukaisklick.com / admin123');
 }
 
 main()

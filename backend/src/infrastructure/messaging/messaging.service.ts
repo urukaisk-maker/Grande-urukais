@@ -16,7 +16,9 @@ export class MessagingService implements OnModuleInit {
   constructor(private config: ConfigService) {}
 
   async onModuleInit() {
-    const rabbitUrl = this.config.get<string>('RABBITMQ_URL');
+    const rabbitUrl =
+      this.config.get<string>('app.rabbitmq.url') ||
+      this.config.get<string>('RABBITMQ_URL');
     if (!rabbitUrl) {
       this.logger.warn('RABBITMQ_URL not set — messaging disabled');
       return;

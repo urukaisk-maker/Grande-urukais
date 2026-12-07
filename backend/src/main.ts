@@ -21,10 +21,11 @@ async function bootstrap() {
   app.use(helmet());
   app.use(compression());
 
-  // CORS
+  // CORS — browsers reject `Access-Control-Allow-Origin: *` together with
+  // credentials, so only allow credentials for explicit origins.
   app.enableCors({
     origin: corsOrigins,
-    credentials: true,
+    credentials: !corsOrigins.includes('*'),
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   });
 
@@ -43,24 +44,31 @@ async function bootstrap() {
   // Serialization
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
 
-  // Swagger
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('Urukais Klick API')
-    .setDescription('Backend API for Urukais Klick — NestJS + TypeScript')
-    .setVersion('0.1.0')
-    .addBearerAuth()
-    .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup(`${apiPrefix}/docs`, app, document);
+  // Swagger — enabled by default outside production; in production set
+  // SWAGGER_ENABLED=true explicitly if you want the docs exposed.
+  const swaggerEnabled = config.get<boolean>('app.swaggerEnabled') ?? false;
+  if (swaggerEnabled) {
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle('Urukais Klick API')
+      .setDescription('Backend API for Urukais Klick — NestJS + TypeScript')
+      .setVersion('0.1.0')
+      .addBearerAuth()
+      .build();
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup(`${apiPrefix}/docs`, app, document);
+  }
 
   // Global JWT guard (use @Public() to skip auth)
   const reflector = app.get(Reflector);
   app.useGlobalGuards(new JwtAuthGuard(reflector));
 
-  await app.listen(port);
+  await app.listen(port, '0.0.0.0');
 
   console.log(`\n🚀 Urukais Klick API running on http://localhost:${port}/${apiPrefix}`);
-  console.log(`📚 Swagger docs at http://localhost:${port}/${apiPrefix}/docs\n`);
+  if (swaggerEnabled) {
+    console.log(`📚 Swagger docs at http://localhost:${port}/${apiPrefix}/docs`);
+  }
+  console.log('');
 }
 
 bootstrap();

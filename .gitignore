@@ -1,0 +1,30 @@
+# ─── Secrets & local environment (never commit real credentials) ────────
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# ─── Node / Next.js ─────────────────────────────────────────────────────
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.log
+npm-debug.log*
+
+# ─── Flutter / Dart ─────────────────────────────────────────────────────
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+*.iml
+.idea/
+
+# ─── OS / editors ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*.swo

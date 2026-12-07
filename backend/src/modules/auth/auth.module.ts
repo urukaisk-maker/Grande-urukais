@@ -13,7 +13,8 @@ import { JwtStrategy } from './jwt.strategy';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        secret: config.get<string>('app.jwt.secret') || 'change-me-min-32-chars-please!!!!!',
+        // No hardcoded fallback: env validation guarantees a >=32-char secret.
+        secret: config.get<string>('app.jwt.secret') as string,
         signOptions: {
           expiresIn: config.get<string>('app.jwt.expiresIn') || '15m',
         },

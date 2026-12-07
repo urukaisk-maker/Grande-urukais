@@ -4,6 +4,7 @@ import '../bloc/wishlist_bloc.dart';
 import '../bloc/wishlist_event.dart';
 import '../bloc/wishlist_state.dart';
 import '../../../catalog/presentation/pages/product_detail_screen.dart';
+import '../../../../config/constants.dart';
 
 class WishlistScreen extends StatelessWidget {
   const WishlistScreen({super.key});
@@ -30,7 +31,7 @@ class WishlistScreen extends StatelessWidget {
               itemBuilder: (_, index) {
                 final product = state.products[index];
                 final imageUrl = product.images.isNotEmpty
-                    ? 'http://localhost:3000${product.images.first.url}'
+                    ? ApiConstants.resolveImageUrl(product.images.first.url)
                     : null;
                 return Card(
                   child: ListTile(

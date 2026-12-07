@@ -17,7 +17,8 @@ export class RedisCacheService implements OnModuleInit {
   ) {}
 
   async onModuleInit() {
-    const redisUrl = this.config.get<string>('REDIS_URL');
+    const redisUrl =
+      this.config.get<string>('app.redis.url') || this.config.get<string>('REDIS_URL');
     if (!redisUrl) {
       this.logger.warn('REDIS_URL not set — caching disabled');
       return;

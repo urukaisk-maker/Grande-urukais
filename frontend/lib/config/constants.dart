@@ -1,4 +1,8 @@
 class ApiConstants {
+  // Override per platform with --dart-define=API_BASE_URL=... :
+  //  - Android emulator: http://10.0.2.2:3000 (localhost is the emulator itself)
+  //  - Physical device:  http://<LAN-IP-of-your-PC>:3000
+  //  - Production:       https://your-api-domain
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
     defaultValue: 'http://localhost:3000',
@@ -6,6 +10,16 @@ class ApiConstants {
   static const String apiPrefix = '/api/v1';
 
   static String get fullBaseUrl => '$baseUrl$apiPrefix';
+
+  /// Resolves a product/image URL coming from the API. Absolute URLs
+  /// (https://images.unsplash.com…, S3…) are returned untouched; relative
+  /// paths are prefixed with [baseUrl].
+  static String resolveImageUrl(String url) {
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      return url;
+    }
+    return '$baseUrl${url.startsWith('/') ? '' : '/'}$url';
+  }
 
   // Auth endpoints
   static const String register = '/auth/register';

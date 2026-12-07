@@ -14,6 +14,7 @@ import '../../../auth/presentation/pages/profile_screen.dart';
 import '../../../wishlist/presentation/bloc/wishlist_bloc.dart';
 import '../../../wishlist/presentation/bloc/wishlist_event.dart';
 import '../../../wishlist/presentation/pages/wishlist_screen.dart';
+import '../../../../config/constants.dart';
 
 class ProductListScreen extends StatefulWidget {
   const ProductListScreen({super.key});
@@ -259,7 +260,7 @@ class _ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final imageUrl = product.images.isNotEmpty
-        ? 'http://localhost:3000${product.images.first.url}'
+        ? ApiConstants.resolveImageUrl(product.images.first.url)
         : null;
 
     return GestureDetector(
