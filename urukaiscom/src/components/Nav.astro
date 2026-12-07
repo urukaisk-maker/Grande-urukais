@@ -1,0 +1,165 @@
+---
+const links = [
+  { href: '#el-libro', label: 'El libro' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#sobre-mi', label: 'Sobre mí' },
+  { href: '#contacto', label: 'Hablemos' },
+];
+---
+
+<div class="announce">
+  <a href="https://libro.urukais.com/" target="_blank" rel="noopener">
+    Libro abierto · 38 capítulos · gratis
+    <span aria-hidden="true">↗</span>
+  </a>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#" aria-label="Urukais — inicio">
+    <span class="brand-mark" aria-hidden="true">U.</span>
+    <span class="brand-name">Urukais</span>
+  </a>
+
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  </button>
+
+  <nav class="links" id="nav-links" aria-label="Navegación principal">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <a class="btn-primary btn-small" href="https://libro.urukais.com/" target="_blank" rel="noopener">
+      Leer el libro
+    </a>
+  </nav>
+</header>
+
+<style>
+  .announce {
+    background: linear-gradient(90deg, rgb(6 182 212 / 0.16), rgb(124 58 237 / 0.16));
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.82rem;
+    padding: 0.45rem 1rem;
+  }
+  .announce a {
+    color: var(--cyan);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .announce a:hover {
+    text-decoration: underline;
+  }
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.5rem;
+    background: rgb(2 6 23 / 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 0.65rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #06b6d4, #7c3aed);
+    box-shadow: 0 6px 18px rgb(124 58 237 / 0.4);
+  }
+  .brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+  .links a:not(.btn-primary) {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  .links a:not(.btn-primary):hover {
+    color: var(--text);
+  }
+  .btn-small {
+    padding: 0.5rem 1.1rem;
+    font-size: 0.9rem;
+  }
+  .menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    color: var(--text);
+    padding: 0.45rem;
+    cursor: pointer;
+  }
+  @media (max-width: 760px) {
+    .menu-btn {
+      display: grid;
+      place-items: center;
+    }
+    .links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.25rem;
+      padding: 1rem 1.5rem 1.25rem;
+      background: rgb(2 6 23 / 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .links.open {
+      display: flex;
+    }
+    .links a {
+      padding: 0.6rem 0.25rem;
+    }
+    .links .btn-primary {
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.getElementById('menu-btn');
+  const links = document.getElementById('nav-links');
+  btn?.addEventListener('click', () => {
+    const open = links?.classList.toggle('open') ?? false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  links?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    }),
+  );
+</script>

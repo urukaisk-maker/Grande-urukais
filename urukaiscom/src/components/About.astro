@@ -1,0 +1,134 @@
+---
+const facts = [
+  {
+    title: 'Base',
+    items: ['Reus, Tarragona (Catalunya)'],
+  },
+  {
+    title: 'Enfoque',
+    items: [
+      'Front-end, accesibilidad y sitios rápidos',
+      'Back-end, APIs y despliegues que no se rompen de madrugada',
+    ],
+  },
+  {
+    title: 'Herramientas',
+    items: [
+      'HTML, CSS, JavaScript, Python y Git',
+      'Node.js, Express, SQLite, PostgreSQL, Docker y Linux',
+    ],
+  },
+  {
+    title: 'Idiomas',
+    items: ['Español y catalán'],
+  },
+];
+---
+
+<section id="sobre-mi" class="about">
+  <div class="wrap">
+    <p class="section-tag font-mono2" data-reveal>03 / Sobre mí</p>
+    <h2 class="font-display" data-reveal>Aprendí haciendo.<br /><span class="gradient-text">Ahora documento el camino.</span></h2>
+
+    <div class="about-grid">
+      <div data-reveal>
+        <p>
+          Empecé por curiosidad: quería una página para un proyecto personal y encontré tutoriales
+          dispersos, mucho contenido de pago y promesas poco realistas. Empecé a tomar notas.
+          Aquellas notas acabaron convirtiéndose en el <strong>Libro del Desarrollador Web</strong>.
+        </p>
+        <p>
+          Trabajo como desarrollador web y mantengo el libro en mi tiempo libre. Cada capítulo
+          pasa por revisión, los ejemplos se ejecutan y las erratas se corrigen. Me interesan los
+          detalles que sostienen una buena experiencia: accesibilidad, rendimiento y despliegues
+          que no se rompen de madrugada.
+        </p>
+        <blockquote class="quote font-display">
+          «Sin humo. Con ejemplos que funcionan y el código a la vista.»
+        </blockquote>
+        <p class="aside-note">
+          Fuera del editor: heavy metal, paseos con Pardo y proyectos que probablemente no necesito.
+        </p>
+      </div>
+
+      <dl class="facts glass" data-reveal>
+        {
+          facts.map((f) => (
+            <div class="fact">
+              <dt class="font-mono2">{f.title}</dt>
+              {f.items.map((item) => (
+                <dd>{item}</dd>
+              ))}
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding: 6rem 1.5rem;
+  }
+  .wrap {
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 1.2rem 0 2.5rem;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .about-grid p {
+    color: var(--muted);
+    margin: 0 0 1.2rem;
+    font-size: 1.05rem;
+  }
+  .about-grid strong {
+    color: var(--text);
+  }
+  .quote {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--text);
+    border-left: 3px solid transparent;
+    border-image: linear-gradient(var(--cyan), var(--violet)) 1;
+    padding-left: 1.3rem;
+    margin: 2rem 0;
+  }
+  .aside-note {
+    font-size: 0.95rem;
+  }
+  .facts {
+    border-radius: 1.4rem;
+    padding: 1.8rem;
+    display: grid;
+    gap: 1.4rem;
+  }
+  .fact dt {
+    color: var(--cyan);
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.45rem;
+  }
+  .fact dd {
+    margin: 0 0 0.3rem;
+    color: var(--text);
+    font-size: 0.98rem;
+  }
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
