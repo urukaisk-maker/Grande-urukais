@@ -34,6 +34,7 @@ import { bookStats } from '../data/book';
       <div class="book">
         <div class="book-spine"></div>
         <div class="book-cover">
+          <img class="book-art" src="/img/book-art.jpg" alt="" aria-hidden="true" />
           <p class="book-series font-mono2">Manual abierto</p>
           <p class="book-title font-display">El libro del<br />desarrollador<br />web</p>
           <svg class="book-circuit" viewBox="0 0 200 90" fill="none" aria-hidden="true">
@@ -188,6 +189,18 @@ import { bookStats } from '../data/book';
       0 0 50px rgb(34 211 238 / 0.18);
     display: flex;
     flex-direction: column;
+  }
+  .book-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    border-radius: inherit;
+  }
+  .book-cover > *:not(.book-art) {
+    position: relative;
   }
   .book-spine {
     position: absolute;
