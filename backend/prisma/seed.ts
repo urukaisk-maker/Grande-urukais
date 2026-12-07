@@ -20,34 +20,33 @@ async function main() {
   await prisma.product.deleteMany();
   await prisma.category.deleteMany();
 
-  // ─── Categories ──────────────────────────────────────
+  // ─── Catalog: libro y proyectos de Urukais ──────────
+  // Catálogo adaptado al ecosistema real (antes: productos genéricos).
+  // Todo es gratuito/abierto (precio 0). Las imágenes son las generadas
+  // para Urukais.com, servidas desde el repo público vía raw.githubusercontent.
+  const IMG =
+    'https://raw.githubusercontent.com/urukaisk-maker/Grande-urukais/main/urukaiscom/public/img';
+
   const categories = await Promise.all([
     prisma.category.create({
       data: {
-        name: 'Electrónica',
-        slug: 'electronica',
-        imageUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400',
+        name: 'Libro',
+        slug: 'libro',
+        imageUrl: `${IMG}/book-art.jpg`,
       },
     }),
     prisma.category.create({
       data: {
-        name: 'Ropa',
-        slug: 'ropa',
-        imageUrl: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=400',
+        name: 'Proyectos',
+        slug: 'proyectos',
+        imageUrl: `${IMG}/project-pardo.jpg`,
       },
     }),
     prisma.category.create({
       data: {
-        name: 'Hogar',
-        slug: 'hogar',
-        imageUrl: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400',
-      },
-    }),
-    prisma.category.create({
-      data: {
-        name: 'Deportes',
-        slug: 'deportes',
-        imageUrl: 'https://images.unsplash.com/photo-1517649763962-0c623066035b?w=400',
+        name: 'Experimentos',
+        slug: 'experimentos',
+        imageUrl: `${IMG}/hero-city.jpg`,
       },
     }),
   ]);
@@ -57,157 +56,105 @@ async function main() {
   // ─── Products ────────────────────────────────────────
   const products: Prisma.ProductCreateInput[] = [
     {
-      name: 'Auriculares Inalámbricos Pro',
-      description: 'Auriculares Bluetooth con cancelación de ruido activa, 30h de batería y sonido envolvente.',
-      price: 129.99,
-      stock: 50,
+      name: 'El libro del desarrollador web',
+      description:
+        'Manual abierto en español: 38 capítulos en 7 niveles, 38 ejercicios con solución comentada, 7 proyectos guiados, 5 retos semanales y 32 diagramas. Gratis, sin registro y con código que puedes ejecutar. Léelo en https://libro.urukais.com',
+      price: 0,
+      stock: 9999,
       isActive: true,
       category: { connect: { id: categories[0].id } },
       images: {
-        create: [
-          { url: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600', order: 0 },
-          { url: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600', order: 1 },
-        ],
+        create: [{ url: `${IMG}/book-art.jpg`, order: 0 }],
       },
       variants: {
         create: [
-          { sku: 'AUR-PRO-BLK', color: 'Negro', stock: 20, priceAdjustment: 0, isActive: true },
-          { sku: 'AUR-PRO-WHT', color: 'Blanco', stock: 30, priceAdjustment: 0, isActive: true },
+          { sku: 'LIBRO-WEB', size: 'Digital · Leer online', stock: 9999, priceAdjustment: 0, isActive: true },
+          { sku: 'LIBRO-GITHUB', size: 'Digital · Código (MIT)', stock: 9999, priceAdjustment: 0, isActive: true },
         ],
       },
     },
     {
-      name: 'Smartwatch Galaxy',
-      description: 'Reloj inteligente con GPS, monitor cardíaco, resistencia al agua y pantalla AMOLED.',
-      price: 199.99,
-      stock: 35,
-      isActive: true,
-      category: { connect: { id: categories[0].id } },
-      images: {
-        create: [
-          { url: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600', order: 0 },
-        ],
-      },
-      variants: {
-        create: [
-          { sku: 'SW-GAL-44', size: '44mm', stock: 15, priceAdjustment: 0, isActive: true },
-          { sku: 'SW-GAL-40', size: '40mm', stock: 20, priceAdjustment: -10, isActive: true },
-        ],
-      },
-    },
-    {
-      name: 'Camiseta Deportiva DryFit',
-      description: 'Camiseta transpirable de secado rápido, ideal para running y entrenamiento.',
-      price: 24.99,
-      stock: 100,
+      name: 'Pardo Agenda',
+      description:
+        'Agenda personal con mascota virtual: diario, hábitos, notas y organización diaria. Tu constancia alimenta a Pardo. Pruébala en https://pardo-agenda.vercel.app/',
+      price: 0,
+      stock: 9999,
       isActive: true,
       category: { connect: { id: categories[1].id } },
       images: {
-        create: [
-          { url: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600', order: 0 },
-        ],
-      },
-      variants: {
-        create: [
-          { sku: 'TEE-DF-S-BLK', size: 'S', color: 'Negro', stock: 25, priceAdjustment: 0, isActive: true },
-          { sku: 'TEE-DF-M-BLK', size: 'M', color: 'Negro', stock: 25, priceAdjustment: 0, isActive: true },
-          { sku: 'TEE-DF-L-BLK', size: 'L', color: 'Negro', stock: 25, priceAdjustment: 0, isActive: true },
-          { sku: 'TEE-DF-XL-BLK', size: 'XL', color: 'Negro', stock: 25, priceAdjustment: 2, isActive: true },
-        ],
+        create: [{ url: `${IMG}/project-pardo.jpg`, order: 0 }],
       },
     },
     {
-      name: 'Lámpara LED Inteligente',
-      description: 'Lámpara LED con control por app, 16 millones de colores y compatibilidad con asistente de voz.',
-      price: 49.99,
-      stock: 40,
-      isActive: true,
-      category: { connect: { id: categories[2].id } },
-      images: {
-        create: [
-          { url: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600', order: 0 },
-        ],
-      },
-      variants: {
-        create: [
-          { sku: 'LMP-LED-STD', stock: 40, priceAdjustment: 0, isActive: true },
-        ],
-      },
-    },
-    {
-      name: 'Balón de Fútbol Profesional',
-      description: 'Balón de fútbol tamaño 5 con costuras térmicas y superficie texturizada para mejor control.',
-      price: 34.99,
-      stock: 60,
-      isActive: true,
-      category: { connect: { id: categories[3].id } },
-      images: {
-        create: [
-          { url: 'https://images.unsplash.com/photo-1614632537423-1e6c2e7e0aab?w=600', order: 0 },
-        ],
-      },
-      variants: {
-        create: [
-          { sku: 'BAL-FUT-5', size: 'Talla 5', stock: 60, priceAdjustment: 0, isActive: true },
-        ],
-      },
-    },
-    {
-      name: 'Cargador Rápido USB-C 65W',
-      description: 'Cargador de pared USB-C con carga rápida de 65W, compatible con la mayoría de dispositivos.',
-      price: 39.99,
-      stock: 80,
-      isActive: true,
-      category: { connect: { id: categories[0].id } },
-      images: {
-        create: [
-          { url: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600', order: 0 },
-        ],
-      },
-      variants: {
-        create: [
-          { sku: 'CHR-USBC-65W', stock: 80, priceAdjustment: 0, isActive: true },
-        ],
-      },
-    },
-    {
-      name: 'Zapatillas Running Air',
-      description: 'Zapatillas de running con amortiguación de aire, malla transpirable y suela antideslizante.',
-      price: 79.99,
-      stock: 45,
+      name: 'La Colmena',
+      description:
+        'Catálogo abierto de herramientas para agentes de IA: 117 fichas con categorías, licencia, estrellas y búsqueda. https://la-colmena-beige.vercel.app/',
+      price: 0,
+      stock: 9999,
       isActive: true,
       category: { connect: { id: categories[1].id } },
       images: {
-        create: [
-          { url: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600', order: 0 },
-        ],
-      },
-      variants: {
-        create: [
-          { sku: 'ZAP-RUN-40', size: '40', color: 'Negro', stock: 5, priceAdjustment: 0, isActive: true },
-          { sku: 'ZAP-RUN-41', size: '41', color: 'Negro', stock: 8, priceAdjustment: 0, isActive: true },
-          { sku: 'ZAP-RUN-42', size: '42', color: 'Negro', stock: 10, priceAdjustment: 0, isActive: true },
-          { sku: 'ZAP-RUN-43', size: '43', color: 'Negro', stock: 12, priceAdjustment: 0, isActive: true },
-          { sku: 'ZAP-RUN-44', size: '44', color: 'Negro', stock: 10, priceAdjustment: 0, isActive: true },
-        ],
+        create: [{ url: `${IMG}/project-colmena.jpg`, order: 0 }],
       },
     },
     {
-      name: 'Set Sartenes Antiadherentes',
-      description: 'Set de 3 sartenes antiadherentes con revestimiento cerámico, aptas para inducción.',
-      price: 59.99,
-      stock: 30,
+      name: 'Urukais Music',
+      description:
+        'Laboratorio de audio en la web: explorador de APIs musicales con reproductor, menús desplegables y blog técnico sobre audio y MIDI. https://thriving-otter-cc1e25.netlify.app/',
+      price: 0,
+      stock: 9999,
+      isActive: true,
+      category: { connect: { id: categories[1].id } },
+      images: {
+        create: [{ url: `${IMG}/project-music.jpg`, order: 0 }],
+      },
+    },
+    {
+      name: 'Experiencia El Niño',
+      description:
+        'Una experiencia gamer para un cumpleaños: misiones, reproductor y sorpresas. https://plataforma-el-ni-o.vercel.app/',
+      price: 0,
+      stock: 9999,
       isActive: true,
       category: { connect: { id: categories[2].id } },
       images: {
-        create: [
-          { url: 'https://images.unsplash.com/photo-1584990347449-a8d317ee8e7f?w=600', order: 0 },
-        ],
+        create: [{ url: `${IMG}/project-nino.jpg`, order: 0 }],
       },
-      variants: {
-        create: [
-          { sku: 'SRT-SET-3', stock: 30, priceAdjustment: 0, isActive: true },
-        ],
+    },
+    {
+      name: 'Centro de Mando Gamer',
+      description:
+        'Panel de control gamer con Vite y Module Federation (micro-frontend). Código abierto en https://github.com/urukaisk-maker/centro-mando-gamer-el-nino',
+      price: 0,
+      stock: 9999,
+      isActive: true,
+      category: { connect: { id: categories[2].id } },
+      images: {
+        create: [{ url: `${IMG}/project-mando.jpg`, order: 0 }],
+      },
+    },
+    {
+      name: 'Portfolio de Urukais',
+      description:
+        'Otros proyectos: GameVerse, Klick Social y sitios de salud y seguridad. https://urukais-portafolio.vercel.app/',
+      price: 0,
+      stock: 9999,
+      isActive: true,
+      category: { connect: { id: categories[1].id } },
+      images: {
+        create: [{ url: `${IMG}/workspace.jpg`, order: 0 }],
+      },
+    },
+    {
+      name: 'Urukais Klick',
+      description:
+        'Esta misma tienda: el panel de administración y la API que estás usando. Construida con NestJS, Next.js, Flutter y PostgreSQL, con el código a la vista en https://github.com/urukaisk-maker/Grande-urukais',
+      price: 0,
+      stock: 9999,
+      isActive: true,
+      category: { connect: { id: categories[1].id } },
+      images: {
+        create: [{ url: `${IMG}/hero-city.jpg`, order: 0 }],
       },
     },
   ];
