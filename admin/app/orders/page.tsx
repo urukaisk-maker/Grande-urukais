@@ -10,12 +10,12 @@ import { toast } from 'sonner';
 import { ShoppingCart } from 'lucide-react';
 
 const statusColors: Record<string, string> = {
-  PENDING: 'bg-amber-100 text-amber-700',
-  PAID: 'bg-blue-100 text-blue-700',
-  SHIPPED: 'bg-purple-100 text-purple-700',
-  DELIVERED: 'bg-green-100 text-green-700',
-  CANCELLED: 'bg-red-100 text-red-700',
-  REFUNDED: 'bg-gray-100 text-gray-700',
+  PENDING: 'bg-amber-500/15 text-amber-300 border border-amber-400/30',
+  PAID: 'bg-cyan-500/15 text-cyan-300 border border-cyan-400/30',
+  SHIPPED: 'bg-violet-500/15 text-violet-300 border border-violet-400/30',
+  DELIVERED: 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30',
+  CANCELLED: 'bg-rose-500/15 text-rose-300 border border-rose-400/30',
+  REFUNDED: 'bg-slate-700/60 text-slate-300 border border-slate-600/50',
 };
 
 export default function OrdersPage() {
@@ -32,56 +32,56 @@ export default function OrdersPage() {
   return (
     <AdminLayout>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Pedidos</h1>
-        <p className="text-gray-500 mt-1">{orders.length} pedidos en total</p>
+        <h1 className="text-2xl font-bold text-slate-100">Pedidos</h1>
+        <p className="text-slate-400 mt-1">{orders.length} pedidos en total</p>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 shadow-[0_0_24px_rgba(34,211,238,0.06)] backdrop-blur overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" />
+            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-cyan-400" />
           </div>
         ) : orders.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-64 text-gray-400">
+          <div className="flex flex-col items-center justify-center h-64 text-slate-400">
             <ShoppingCart className="w-12 h-12 mb-3" />
             <p>No hay pedidos</p>
           </div>
         ) : (
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
+            <thead className="bg-slate-800/60 border-b border-slate-800">
               <tr>
-                <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Pedido</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Cliente</th>
-                <th className="text-right px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Total</th>
-                <th className="text-center px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Estado</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Fecha</th>
-                <th className="text-right px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Acción</th>
+                <th className="text-left px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Pedido</th>
+                <th className="text-left px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Cliente</th>
+                <th className="text-right px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Total</th>
+                <th className="text-center px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Estado</th>
+                <th className="text-left px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Fecha</th>
+                <th className="text-right px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Acción</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-800">
               {orders.map((order) => (
-                <tr key={order.id} className="hover:bg-gray-50 transition">
-                  <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                <tr key={order.id} className="hover:bg-slate-800/50 transition">
+                  <td className="px-6 py-4 text-sm font-medium text-slate-100">
                     #{order.id.slice(-8)}
                   </td>
                   <td className="px-6 py-4">
-                    <div className="text-sm font-medium text-gray-900">{order.customerName}</div>
-                    <div className="text-xs text-gray-400">{order.customerEmail}</div>
+                    <div className="text-sm font-medium text-slate-100">{order.customerName}</div>
+                    <div className="text-xs text-slate-400">{order.customerEmail}</div>
                   </td>
-                  <td className="px-6 py-4 text-sm font-bold text-gray-900 text-right">
+                  <td className="px-6 py-4 text-sm font-bold text-slate-100 text-right">
                     {formatCurrency(order.total)}
                   </td>
                   <td className="px-6 py-4 text-center">
-                    <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${statusColors[order.status] || 'bg-gray-100'}`}>
+                    <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${statusColors[order.status] || 'bg-slate-800'}`}>
                       {order.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-500">
+                  <td className="px-6 py-4 text-sm text-slate-400">
                     {formatDate(order.createdAt)}
                   </td>
                   <td className="px-6 py-4 text-right">
                     <Link href={`/orders/${order.id}`}
-                      className="text-primary-600 hover:text-primary-700 text-sm font-medium">
+                      className="text-cyan-300 hover:text-cyan-300 text-sm font-medium">
                       Ver detalle
                     </Link>
                   </td>

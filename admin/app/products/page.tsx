@@ -37,69 +37,85 @@ export default function ProductsPage() {
     <AdminLayout>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Productos</h1>
-          <p className="text-gray-500 mt-1">{products.length} productos en total</p>
+          <h1 className="text-2xl font-bold text-slate-100">Productos</h1>
+          <p className="text-slate-400 mt-1">{products.length} productos en total</p>
         </div>
         <Link
           href="/products/new"
-          className="flex items-center gap-2 bg-primary-600 text-white px-4 py-2.5 rounded-lg font-medium hover:bg-primary-700 transition"
+          className="flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-lg shadow-violet-600/25 hover:brightness-110 px-4 py-2.5 rounded-lg font-medium hover:brightness-110 transition"
         >
           <Plus className="w-5 h-5" />
           Nuevo producto
         </Link>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 shadow-[0_0_24px_rgba(34,211,238,0.06)] backdrop-blur overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" />
+            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-cyan-400" />
           </div>
         ) : products.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-64 text-gray-400">
+          <div className="flex flex-col items-center justify-center h-64 text-slate-400">
             <Package className="w-12 h-12 mb-3" />
             <p>No hay productos</p>
           </div>
         ) : (
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
+            <thead className="bg-slate-800/60 border-b border-slate-800">
               <tr>
-                <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Producto</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Categoría</th>
-                <th className="text-right px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Precio</th>
-                <th className="text-right px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Stock</th>
-                <th className="text-center px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Estado</th>
-                <th className="text-right px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Acciones</th>
+                <th className="text-left px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Producto</th>
+                <th className="text-left px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Categoría</th>
+                <th className="text-right px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Precio</th>
+                <th className="text-right px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Stock</th>
+                <th className="text-center px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Estado</th>
+                <th className="text-right px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-800">
               {products.map((product) => (
-                <tr key={product.id} className="hover:bg-gray-50 transition">
+                <tr key={product.id} className="hover:bg-slate-800/50 transition">
                   <td className="px-6 py-4">
-                    <div className="text-sm font-medium text-gray-900">{product.name}</div>
-                    <div className="text-xs text-gray-400">{product._count?.reviews || 0} reseñas</div>
+                    <div className="flex items-center gap-3">
+                      {product.images && product.images.length > 0 ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={[...product.images].sort((a, b) => a.order - b.order)[0].url}
+                          alt=""
+                          className="h-12 w-12 rounded-lg object-cover border border-slate-700"
+                        />
+                      ) : (
+                        <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-slate-500">
+                          <Package className="w-5 h-5" />
+                        </div>
+                      )}
+                      <div>
+                        <div className="text-sm font-medium text-slate-100">{product.name}</div>
+                        <div className="text-xs text-slate-400">{product._count?.reviews || 0} reseñas</div>
+                      </div>
+                    </div>
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-600">{product.category?.name || '—'}</td>
-                  <td className="px-6 py-4 text-sm font-medium text-gray-900 text-right">{formatCurrency(product.price)}</td>
+                  <td className="px-6 py-4 text-sm text-slate-300">{product.category?.name || '—'}</td>
+                  <td className="px-6 py-4 text-sm font-medium text-slate-100 text-right">{product.price === 0 ? <span className="text-emerald-300 font-semibold">Gratis</span> : formatCurrency(product.price)}</td>
                   <td className="px-6 py-4 text-right">
-                    <span className={`text-sm font-medium ${product.stock <= 10 ? 'text-red-600' : 'text-gray-900'}`}>
+                    <span className={`text-sm font-medium ${product.stock <= 10 ? 'text-rose-300' : 'text-slate-100'}`}>
                       {product.stock}
                     </span>
                   </td>
                   <td className="px-6 py-4 text-center">
                     <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
-                      product.isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
+                      product.isActive ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30' : 'bg-slate-800 text-slate-400 border border-slate-700'
                     }`}>
                       {product.isActive ? 'Activo' : 'Inactivo'}
                     </span>
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <Link href={`/products/${product.id}`} className="text-gray-400 hover:text-primary-600 transition">
+                      <Link href={`/products/${product.id}`} className="text-slate-400 hover:text-cyan-300 transition">
                         <Pencil className="w-5 h-5" />
                       </Link>
                       <button
                         onClick={() => handleDelete(product.id, product.name)}
-                        className="text-gray-400 hover:text-red-600 transition"
+                        className="text-slate-400 hover:text-rose-300 transition"
                       >
                         <Trash2 className="w-5 h-5" />
                       </button>

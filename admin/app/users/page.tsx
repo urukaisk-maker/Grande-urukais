@@ -45,49 +45,49 @@ export default function UsersPage() {
   return (
     <AdminLayout>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Usuarios</h1>
-        <p className="text-gray-500 mt-1">{users.length} usuarios registrados</p>
+        <h1 className="text-2xl font-bold text-slate-100">Usuarios</h1>
+        <p className="text-slate-400 mt-1">{users.length} usuarios registrados</p>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 shadow-[0_0_24px_rgba(34,211,238,0.06)] backdrop-blur overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-600" />
+            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-cyan-400" />
           </div>
         ) : users.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-64 text-gray-400">
+          <div className="flex flex-col items-center justify-center h-64 text-slate-400">
             <Users className="w-12 h-12 mb-3" />
             <p>No hay usuarios</p>
           </div>
         ) : (
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
+            <thead className="bg-slate-800/60 border-b border-slate-800">
               <tr>
-                <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Usuario</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Email</th>
-                <th className="text-center px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Pedidos</th>
-                <th className="text-center px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Reseñas</th>
-                <th className="text-left px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Registro</th>
-                <th className="text-right px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Rol</th>
+                <th className="text-left px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Usuario</th>
+                <th className="text-left px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Email</th>
+                <th className="text-center px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Pedidos</th>
+                <th className="text-center px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Reseñas</th>
+                <th className="text-left px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Registro</th>
+                <th className="text-right px-6 py-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Rol</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-800">
               {users.map((user) => (
-                <tr key={user.id} className="hover:bg-gray-50 transition">
+                <tr key={user.id} className="hover:bg-slate-800/50 transition">
                   <td className="px-6 py-4">
-                    <div className="text-sm font-medium text-gray-900">{user.firstName} {user.lastName}</div>
-                    {user.phone && <div className="text-xs text-gray-400">{user.phone}</div>}
+                    <div className="text-sm font-medium text-slate-100">{user.firstName} {user.lastName}</div>
+                    {user.phone && <div className="text-xs text-slate-400">{user.phone}</div>}
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-600">{user.email}</td>
-                  <td className="px-6 py-4 text-center text-sm text-gray-600">{user._count?.orders || 0}</td>
-                  <td className="px-6 py-4 text-center text-sm text-gray-600">{user._count?.reviews || 0}</td>
-                  <td className="px-6 py-4 text-sm text-gray-500">{formatDate(user.createdAt)}</td>
+                  <td className="px-6 py-4 text-sm text-slate-300">{user.email}</td>
+                  <td className="px-6 py-4 text-center text-sm text-slate-300">{user._count?.orders || 0}</td>
+                  <td className="px-6 py-4 text-center text-sm text-slate-300">{user._count?.reviews || 0}</td>
+                  <td className="px-6 py-4 text-sm text-slate-400">{formatDate(user.createdAt)}</td>
                   <td className="px-6 py-4 text-right">
                     <select
                       value={user.role}
                       onChange={(e) => handleRoleChange(user.id, e.target.value)}
                       className={`px-3 py-1 text-xs font-semibold rounded-full border-0 outline-none cursor-pointer ${
-                        user.role === 'ADMIN' ? 'bg-purple-100 text-purple-700' : 'bg-gray-100 text-gray-600'
+                        user.role === 'ADMIN' ? 'bg-violet-500/15 text-violet-300 border border-violet-400/30' : 'bg-slate-800 text-slate-300'
                       }`}
                     >
                       <option value="CUSTOMER">CUSTOMER</option>

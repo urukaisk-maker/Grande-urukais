@@ -69,7 +69,7 @@ export default function ImageUploader({ productId, images, onImagesChange }: Ima
         onClick={() => inputRef.current?.click()}
         className={cn(
           'border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors',
-          dragging ? 'border-primary-500 bg-primary-50' : 'border-gray-300 hover:border-primary-400 hover:bg-gray-50',
+          dragging ? 'border-cyan-400 bg-cyan-500/10' : 'border-slate-700 bg-slate-800/70 text-slate-100 placeholder-slate-500 hover:border-cyan-400/60 hover:bg-slate-800/50',
         )}
       >
         <input
@@ -84,12 +84,12 @@ export default function ImageUploader({ productId, images, onImagesChange }: Ima
           }}
         />
         {uploading ? (
-          <div className="flex flex-col items-center gap-2 text-primary-600">
+          <div className="flex flex-col items-center gap-2 text-cyan-300">
             <Loader2 className="w-8 h-8 animate-spin" />
             <p className="text-sm font-medium">Subiendo...</p>
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-2 text-gray-400">
+          <div className="flex flex-col items-center gap-2 text-slate-400">
             <Upload className="w-8 h-8" />
             <p className="text-sm font-medium">Arrastra imágenes o haz clic para subir</p>
             <p className="text-xs">JPG, PNG, WebP, GIF · máx 5MB</p>
@@ -103,7 +103,7 @@ export default function ImageUploader({ productId, images, onImagesChange }: Ima
           {images.map((image, idx) => (
             <div
               key={image.id}
-              className="relative group aspect-square rounded-lg overflow-hidden border border-gray-200 bg-gray-50"
+              className="relative group aspect-square rounded-lg overflow-hidden border border-slate-800 bg-slate-800/60"
             >
               <img
                 src={image.url}
@@ -117,7 +117,7 @@ export default function ImageUploader({ productId, images, onImagesChange }: Ima
                 <X className="w-4 h-4" />
               </button>
               {idx === 0 && (
-                <span className="absolute bottom-2 left-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-primary-600 text-white">
+                <span className="absolute bottom-2 left-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-lg shadow-violet-600/25 hover:brightness-110">
                   Principal
                 </span>
               )}
@@ -127,7 +127,7 @@ export default function ImageUploader({ productId, images, onImagesChange }: Ima
       )}
 
       {images.length === 0 && !uploading && (
-        <div className="flex items-center justify-center gap-2 text-sm text-gray-400 py-4">
+        <div className="flex items-center justify-center gap-2 text-sm text-slate-400 py-4">
           <ImageIcon className="w-5 h-5" />
           <p>No hay imágenes todavía</p>
         </div>
