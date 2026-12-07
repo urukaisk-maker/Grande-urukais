@@ -1,0 +1,15 @@
+{
+  "name": "urukais-com",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Urukais.com — web personal de Manuel Casimiro Carrasco (Urukais). La web se construye. Y se explica.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.13.5"
+  }
+}

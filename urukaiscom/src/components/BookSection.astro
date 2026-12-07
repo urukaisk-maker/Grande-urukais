@@ -1,0 +1,516 @@
+---
+import { bookLevels, totalChapters } from '../data/book';
+
+const bookData = JSON.stringify(
+  bookLevels.map((l) => ({
+    id: l.id,
+    name: l.name,
+    chapters: l.chapters.map((c, i) => ({ title: c.title, kind: c.kind, key: `${l.id}-${i}` })),
+  })),
+);
+---
+
+<section id="el-libro" class="book-section">
+  <div class="wrap">
+    <p class="section-tag font-mono2" data-reveal>01 / El libro</p>
+    <div class="book-head" data-reveal>
+      <div>
+        <h2 class="font-display">El libro del <span class="gradient-text">desarrollador web</span></h2>
+        <p class="book-quote">Una guía hecha para usarla, no para venderte humo.</p>
+        <p class="book-desc">
+          Un oficio que se aprende con el código a la vista. Un manual de desarrollo web en
+          español: desde la primera etiqueta HTML hasta Docker, Server Components y edge
+          computing. Cada capítulo combina explicación, ejemplos, ejercicios resueltos y
+          diagramas para entender cómo encajan las piezas.
+        </p>
+        <div class="book-ctas">
+          <a class="btn-primary" href="https://libro.urukais.com/" target="_blank" rel="noopener">
+            Abrir el libro <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn-ghost" href="https://libro.urukais.com/" target="_blank" rel="noopener">
+            Leer el capítulo 1
+          </a>
+        </div>
+      </div>
+      <div class="progress-card glass" aria-live="polite">
+        <p class="font-mono2 progress-label">Tu ruta de lectura</p>
+        <p class="progress-big font-display"><span id="read-count">0</span><span class="progress-total">/{totalChapters}</span></p>
+        <div class="progress-bar" role="progressbar" aria-label="Capítulos leídos" aria-valuemin="0" aria-valuemax={totalChapters} aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-hint">Marca los capítulos que vayas leyendo: tu progreso se guarda en este navegador, sin registro.</p>
+      </div>
+    </div>
+
+    <div class="book-tools" data-reveal>
+      <label class="search-box">
+        <span class="sr-only">Buscar capítulos</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="chapter-search" type="search" placeholder="Buscar un capítulo… (p. ej. Docker, CSS, Git)" autocomplete="off" />
+      </label>
+    </div>
+
+    <ol class="roadmap" data-reveal aria-label="Niveles del libro">
+      {
+        bookLevels.map((level, idx) => (
+          <li>
+            <button
+              type="button"
+              class:list={['node', { active: idx === 0 }]}
+              data-level={level.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="node-num font-display">{level.id}</span>
+              <span class="node-name">{level.name.split('·')[0].trim()}</span>
+              <span class="node-count font-mono2" data-count-for={level.id}>{level.chapters.length} cap.</span>
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div id="search-results" class="results glass" hidden>
+      <p class="font-mono2 results-title">Resultados</p>
+      <ul id="results-list"></ul>
+      <p id="results-empty" hidden>Sin resultados para esa búsqueda. Prueba con «HTML», «Docker» o «Git».</p>
+    </div>
+
+    {
+      bookLevels.map((level, idx) => (
+        <article class="level-panel glass" data-panel={level.id} hidden={idx !== 0}>
+          <header>
+            <h3 class="font-display">Nivel {level.id} · {level.name}</h3>
+            <p>{level.tagline}</p>
+          </header>
+          <ul class="chapters">
+            {level.chapters.map((ch, i) => (
+              <li>
+                <label class="chapter">
+                  <input
+                    type="checkbox"
+                    class="read-toggle"
+                    data-key={`${level.id}-${i}`}
+                    data-level-id={level.id}
+                  />
+                  <span class="chapter-title">{ch.title}</span>
+                  <span class="kind font-mono2">{ch.kind}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+
+    <aside class="newsletter glass" data-reveal>
+      <div>
+        <h3 class="font-display">Un capítulo explicado al mes</h3>
+        <p>La newsletter de Urukais-Klick: una idea del libro, un proyecto y cero spam. Empieza con el capítulo 1.</p>
+      </div>
+      <a class="btn-primary" href="https://urukaisklick.substack.com/subscribe" target="_blank" rel="noopener">
+        Suscribirme <span aria-hidden="true">↗</span>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<script type="application/json" id="book-data" set:html={bookData} />
+
+<script>
+  interface ChapterHit { title: string; kind: string; key: string; level: number; levelName: string }
+  const STORAGE_KEY = 'urukais-book-progress-v1';
+
+  const readSet = new Set<string>(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+  const toggles = document.querySelectorAll<HTMLInputElement>('.read-toggle');
+  const readCountEl = document.getElementById('read-count');
+  const progressFill = document.getElementById('progress-fill');
+  const progressBar = document.getElementById('progress-bar');
+
+  function refreshProgress() {
+    toggles.forEach((t) => {
+      t.checked = readSet.has(t.dataset.key || '');
+    });
+    const total = toggles.length;
+    const done = readSet.size;
+    if (readCountEl) readCountEl.textContent = String(done);
+    if (progressFill) progressFill.style.width = total ? `${(done / total) * 100}%` : '0%';
+    progressBar?.setAttribute('aria-valuenow', String(done));
+    // Contadores por nivel en el mapa
+    document.querySelectorAll<HTMLElement>('[data-count-for]').forEach((el) => {
+      const levelId = el.dataset.countFor;
+      const levelTotal = document.querySelectorAll(`[data-level-id="${levelId}"]`).length;
+      const levelDone = [...readSet].filter((k) => k.startsWith(`${levelId}-`)).length;
+      el.textContent = levelDone > 0 ? `${levelDone}/${levelTotal} leídos` : `${levelTotal} cap.`;
+    });
+  }
+
+  toggles.forEach((t) =>
+    t.addEventListener('change', () => {
+      const key = t.dataset.key || '';
+      if (t.checked) readSet.add(key);
+      else readSet.delete(key);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...readSet]));
+      refreshProgress();
+    }),
+  );
+  refreshProgress();
+
+  // Mapa de niveles: mostrar el panel elegido
+  const nodes = document.querySelectorAll<HTMLButtonElement>('.node');
+  const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+  const resultsBox = document.getElementById('search-results');
+  nodes.forEach((node) =>
+    node.addEventListener('click', () => {
+      nodes.forEach((n) => {
+        const active = n === node;
+        n.classList.toggle('active', active);
+        n.setAttribute('aria-pressed', String(active));
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.panel !== node.dataset.level;
+      });
+      if (resultsBox) resultsBox.hidden = true;
+    }),
+  );
+
+  // Buscador de capítulos
+  const dataEl = document.getElementById('book-data');
+  const levels = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+  const allChapters: ChapterHit[] = levels.flatMap((l: any) =>
+    l.chapters.map((c: any) => ({ ...c, level: l.id, levelName: l.name })),
+  );
+  const searchInput = document.getElementById('chapter-search') as HTMLInputElement | null;
+  const resultsList = document.getElementById('results-list');
+  const resultsEmpty = document.getElementById('results-empty');
+
+  searchInput?.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!resultsBox || !resultsList) return;
+    if (q.length < 2) {
+      resultsBox.hidden = true;
+      return;
+    }
+    const hits = allChapters.filter(
+      (c) => c.title.toLowerCase().includes(q) || c.levelName.toLowerCase().includes(q),
+    );
+    resultsBox.hidden = false;
+    resultsList.innerHTML = '';
+    hits.forEach((hit) => {
+      const li = document.createElement('li');
+      const label = document.createElement('label');
+      label.className = 'chapter';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.className = 'read-toggle result-toggle';
+      checkbox.dataset.key = hit.key;
+      checkbox.dataset.levelId = String(hit.level);
+      checkbox.checked = readSet.has(hit.key);
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) readSet.add(hit.key);
+        else readSet.delete(hit.key);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...readSet]));
+        refreshProgress();
+      });
+      const title = document.createElement('span');
+      title.className = 'chapter-title';
+      title.textContent = `${hit.title} `;
+      const meta = document.createElement('span');
+      meta.className = 'kind font-mono2';
+      meta.textContent = `Nivel ${hit.level} · ${hit.kind}`;
+      label.append(checkbox, title, meta);
+      li.appendChild(label);
+      resultsList.appendChild(li);
+    });
+    if (resultsEmpty) resultsEmpty.hidden = hits.length > 0;
+  });
+</script>
+
+<style>
+  .book-section {
+    padding: 6rem 1.5rem;
+    position: relative;
+  }
+  .wrap {
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+  .book-head {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 2.5rem;
+    align-items: start;
+    margin: 1.2rem 0 3rem;
+  }
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    margin: 0 0 0.8rem;
+  }
+  .book-quote {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 0.8rem;
+  }
+  .book-desc {
+    color: var(--muted);
+    max-width: 38rem;
+    margin: 0 0 1.8rem;
+  }
+  .book-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+  .progress-card {
+    border-radius: 1.25rem;
+    padding: 1.6rem;
+  }
+  .progress-label {
+    color: var(--cyan);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0 0 0.4rem;
+  }
+  .progress-big {
+    font-size: 2.6rem;
+    font-weight: 700;
+    margin: 0 0 0.8rem;
+    line-height: 1;
+  }
+  .progress-total {
+    color: var(--muted);
+    font-size: 1.3rem;
+  }
+  .progress-bar {
+    height: 10px;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.07);
+    overflow: hidden;
+    margin-bottom: 0.9rem;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    transition: width 0.5s ease;
+  }
+  .progress-hint {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin: 0;
+  }
+
+  .book-tools {
+    margin-bottom: 2rem;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    max-width: 34rem;
+    padding: 0.8rem 1.1rem;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    background: rgb(255 255 255 / 0.03);
+    color: var(--muted);
+  }
+  .search-box:focus-within {
+    border-color: rgb(34 211 238 / 0.55);
+    box-shadow: 0 0 0 3px rgb(34 211 238 / 0.18);
+  }
+  .search-box input {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: var(--text);
+    font-size: 0.98rem;
+    font-family: inherit;
+  }
+  .search-box input::placeholder {
+    color: rgb(148 163 184 / 0.7);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .roadmap {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.6rem;
+    position: relative;
+  }
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: 4%;
+    right: 4%;
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    opacity: 0.45;
+  }
+  .node {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: inherit;
+    padding: 0;
+  }
+  .node-num {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 9999px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+    background: #0b1226;
+    border: 2px solid rgb(148 163 184 / 0.35);
+    transition: all 0.25s ease;
+    z-index: 1;
+  }
+  .node:hover .node-num {
+    border-color: var(--cyan);
+    box-shadow: 0 0 18px rgb(34 211 238 / 0.35);
+  }
+  .node.active .node-num {
+    background: linear-gradient(135deg, #06b6d4, #7c3aed);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 0 26px rgb(139 92 246 / 0.55);
+  }
+  .node-name {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text);
+    text-align: center;
+  }
+  .node-count {
+    font-size: 0.72rem;
+    color: var(--cyan);
+  }
+
+  .level-panel,
+  .results {
+    border-radius: 1.4rem;
+    padding: 1.8rem;
+    margin-bottom: 2rem;
+  }
+  .level-panel h3 {
+    font-size: 1.4rem;
+    margin: 0 0 0.3rem;
+  }
+  .level-panel header p {
+    color: var(--muted);
+    margin: 0 0 1.4rem;
+  }
+  .results-title {
+    color: var(--cyan);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0 0 1rem;
+  }
+  .chapters,
+  .results ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .chapter {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.85rem;
+    border: 1px solid rgb(255 255 255 / 0.05);
+    background: rgb(255 255 255 / 0.025);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .chapter:hover {
+    border-color: rgb(34 211 238 / 0.35);
+    background: rgb(34 211 238 / 0.05);
+  }
+  .chapter input[type='checkbox'] {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: #8b5cf6;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .chapter-title {
+    flex: 1;
+    font-weight: 500;
+  }
+  .chapter input:checked + .chapter-title {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .kind {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    border: 1px solid rgb(34 211 238 / 0.3);
+    padding: 0.15rem 0.55rem;
+    border-radius: 9999px;
+    white-space: nowrap;
+  }
+
+  .newsletter {
+    border-radius: 1.4rem;
+    padding: 1.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .newsletter h3 {
+    font-size: 1.35rem;
+    margin: 0 0 0.4rem;
+  }
+  .newsletter p {
+    color: var(--muted);
+    margin: 0;
+    max-width: 32rem;
+  }
+
+  @media (max-width: 900px) {
+    .book-head {
+      grid-template-columns: 1fr;
+    }
+    .roadmap {
+      grid-template-columns: repeat(4, 1fr);
+      row-gap: 1.4rem;
+    }
+    .roadmap::before {
+      display: none;
+    }
+  }
+</style>

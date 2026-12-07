@@ -1,0 +1,88 @@
+---
+const links = [
+  { href: 'https://libro.urukais.com/', label: 'Libro' },
+  { href: 'https://urukais-portafolio.vercel.app/', label: 'Portfolio' },
+  { href: 'https://github.com/urukaisk-maker', label: 'GitHub' },
+  { href: 'https://urukaisklick.substack.com/', label: 'Newsletter' },
+  { href: 'https://www.youtube.com/channel/UCt8Wwz9KOwsq5VN-q2MnSWg', label: 'YouTube' },
+  { href: 'mailto:urukaisk@gmail.com', label: 'Email' },
+];
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#" aria-label="Urukais — inicio">
+        <span class="brand-mark" aria-hidden="true">U.</span>
+        <span class="font-display">Urukais</span>
+      </a>
+      <nav aria-label="Enlaces del pie de página">
+        {
+          links.map((l) => (
+            <a href={l.href} target={l.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener">
+              {l.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+    <p class="legal">U. © 2026 Manuel Casimiro Carrasco · Hecho en Reus a mano y sin plantilla</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    padding: 3rem 1.5rem 2.5rem;
+    background: rgb(255 255 255 / 0.015);
+  }
+  .wrap {
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.6rem;
+    color: #fff;
+    background: linear-gradient(135deg, #06b6d4, #7c3aed);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: color 0.2s ease;
+  }
+  nav a:hover {
+    color: var(--cyan);
+  }
+  .legal {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,315 @@
+---
+import { projects, projectFilters, moreProjects, type ProjectCategory } from '../data/projects';
+
+const icons: Record<ProjectCategory, string> = {
+  personal:
+    '<ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><ellipse cx="4.8" cy="10" rx="1.9" ry="2.6" transform="rotate(-18 4.8 10)"/><ellipse cx="9" cy="6.6" rx="2" ry="2.8" transform="rotate(-6 9 6.6)"/><ellipse cx="15" cy="6.6" rx="2" ry="2.8" transform="rotate(6 15 6.6)"/><ellipse cx="19.2" cy="10" rx="1.9" ry="2.6" transform="rotate(18 19.2 10)"/>',
+  ia: '<path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/><circle cx="12" cy="12" r="3.2"/>',
+  audio:
+    '<rect x="3" y="9" width="3" height="6" rx="1.5"/><rect x="8" y="5" width="3" height="14" rx="1.5"/><rect x="13" y="8" width="3" height="8" rx="1.5"/><rect x="18" y="3.5" width="3" height="17" rx="1.5"/>',
+  experimento:
+    '<path d="M9 3h6M10 3v5.5L4.8 18a2.4 2.4 0 0 0 2.1 3.5h10.2a2.4 2.4 0 0 0 2.1-3.5L14 8.5V3"/><path d="M7.5 14h9"/>',
+};
+---
+
+<section id="proyectos" class="projects">
+  <div class="wrap">
+    <p class="section-tag font-mono2" data-reveal>02 / Trabajo seleccionado</p>
+    <h2 class="font-display" data-reveal>Ideas que salieron <span class="gradient-text">del editor</span></h2>
+    <p class="lead" data-reveal>
+      Productos y experimentos construidos para resolver algo concreto. Una pequeña selección;
+      el resto también está a un clic.
+    </p>
+
+    <div class="filters" role="group" aria-label="Filtrar proyectos" data-reveal>
+      {
+        projectFilters.map((f, i) => (
+          <button type="button" class:list={['filter', { active: i === 0 }]} data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {f.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="grid">
+      {
+        projects.map((p) => (
+          <article class="card glass" data-category={p.category} data-reveal>
+            <div class:list={['card-art', `bg-${p.gradient}`]}>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={icons[p.category]} />
+            </div>
+            <div class="card-body">
+              <p class="card-cat font-mono2">{p.categoryLabel}</p>
+              <h3 class="font-display">{p.name}</h3>
+              <p class="card-desc">{p.description}</p>
+              <ul class="tags">
+                {p.tags.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+              <p class="lesson">
+                <span aria-hidden="true">→</span> {p.lesson}
+              </p>
+              <a class="card-link" href={p.url} target="_blank" rel="noopener">
+                Abrir proyecto <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <h3 class="more-title font-display" data-reveal>También he construido</h3>
+    <p class="more-sub" data-reveal>Más piezas, experimentos y código abierto</p>
+    <ul class="more-list">
+      {
+        moreProjects.map((m) => (
+          <li class="glass" data-reveal>
+            <div>
+              <p class="font-mono2 more-label">{m.label}</p>
+              <h4 class="font-display">{m.name}</h4>
+              <p>{m.description}</p>
+            </div>
+            <div class="more-links">
+              <a href={m.url} target="_blank" rel="noopener">Visitar <span aria-hidden="true">↗</span></a>
+              {'codeUrl' in m && m.codeUrl && (
+                <a href={m.codeUrl} target="_blank" rel="noopener">Código <span aria-hidden="true">↗</span></a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const cards = document.querySelectorAll<HTMLElement>('.card');
+  filterBtns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      const filter = btn.dataset.filter;
+      cards.forEach((card) => {
+        card.hidden = filter !== 'todos' && card.dataset.category !== filter;
+      });
+    }),
+  );
+</script>
+
+<style>
+  .projects {
+    padding: 6rem 1.5rem;
+  }
+  .wrap {
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    letter-spacing: -0.02em;
+    margin: 1.2rem 0 0.8rem;
+  }
+  .lead {
+    color: var(--muted);
+    max-width: 38rem;
+    margin: 0 0 2.2rem;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2.2rem;
+  }
+  .filter {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    padding: 0.5rem 1.15rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .filter:hover {
+    color: var(--text);
+    border-color: rgb(34 211 238 / 0.45);
+  }
+  .filter.active {
+    color: #fff;
+    background: linear-gradient(90deg, #06b6d4, #7c3aed);
+    border-color: transparent;
+    box-shadow: 0 6px 20px rgb(124 58 237 / 0.35);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+    margin-bottom: 4rem;
+  }
+  .card {
+    border-radius: 1.4rem;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgb(34 211 238 / 0.4);
+    box-shadow: 0 18px 44px rgb(0 0 0 / 0.45), 0 0 30px rgb(34 211 238 / 0.12);
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .card-art {
+    height: 150px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(140deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.01));
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-art::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(70% 90% at 50% 0%, rgb(255 255 255 / 0.14), transparent 60%);
+  }
+  .card-art svg {
+    width: 58px;
+    height: 58px;
+    color: #e0f2fe;
+    filter: drop-shadow(0 0 14px rgb(34 211 238 / 0.55));
+    position: relative;
+  }
+  .bg-from-cyan-500\/40 {
+    background-image: linear-gradient(140deg, rgb(6 182 212 / 0.35), rgb(124 58 237 / 0.3));
+  }
+  .bg-from-amber-500\/40 {
+    background-image: linear-gradient(140deg, rgb(245 158 11 / 0.3), rgb(124 58 237 / 0.3));
+  }
+  .bg-from-violet-500\/40 {
+    background-image: linear-gradient(140deg, rgb(139 92 246 / 0.35), rgb(6 182 212 / 0.28));
+  }
+  .card-body {
+    padding: 1.5rem;
+  }
+  .card-cat {
+    color: var(--cyan);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 0.5rem;
+  }
+  .card h3 {
+    font-size: 1.45rem;
+    margin: 0 0 0.6rem;
+  }
+  .card-desc {
+    color: var(--muted);
+    font-size: 0.96rem;
+    margin: 0 0 1rem;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+  .tags li {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--cyan);
+    border: 1px solid rgb(34 211 238 / 0.3);
+    border-radius: 9999px;
+    padding: 0.2rem 0.65rem;
+  }
+  .lesson {
+    color: var(--text);
+    font-size: 0.9rem;
+    margin: 0 0 1.2rem;
+  }
+  .lesson span {
+    color: var(--cyan);
+  }
+  .card-link {
+    color: var(--cyan);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  .more-title {
+    font-size: 1.6rem;
+    margin: 0 0 0.3rem;
+  }
+  .more-sub {
+    color: var(--muted);
+    margin: 0 0 1.6rem;
+  }
+  .more-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .more-list li {
+    border-radius: 1.1rem;
+    padding: 1.3rem 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color 0.2s ease;
+  }
+  .more-list li:hover {
+    border-color: rgb(139 92 246 / 0.4);
+  }
+  .more-label {
+    color: var(--cyan);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 0.3rem;
+  }
+  .more-list h4 {
+    font-size: 1.15rem;
+    margin: 0 0 0.3rem;
+  }
+  .more-list p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 0.94rem;
+  }
+  .more-links {
+    display: flex;
+    gap: 1.1rem;
+  }
+  .more-links a {
+    color: var(--cyan);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .more-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

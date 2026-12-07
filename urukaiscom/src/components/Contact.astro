@@ -1,0 +1,107 @@
+---
+const channels = [
+  {
+    title: 'Escríbeme',
+    text: 'Una duda sobre el libro, una errata, una colaboración o una idea que quieras poner en marcha. El correo lo leo yo.',
+    cta: 'urukaisk@gmail.com',
+    href: 'mailto:urukaisk@gmail.com',
+  },
+  {
+    title: 'Newsletter',
+    text: 'Urukais-Klick en Substack: un capítulo explicado al mes, un proyecto y cero spam.',
+    cta: 'Suscribirme',
+    href: 'https://urukaisklick.substack.com/subscribe',
+  },
+  {
+    title: 'Invítame un café',
+    text: 'Si el libro te ha ahorrado horas de tutoriales, un café siempre se agradece.',
+    cta: 'buymeacoffee.com/urukaisky',
+    href: 'https://buymeacoffee.com/urukaisky',
+  },
+  {
+    title: 'Debate sobre Linux',
+    text: 'Garuda Linux y desarrollo: comparte tu experiencia y seguimos aprendiendo en abierto.',
+    cta: 'Unirse al debate',
+    href: 'https://bin.garudalinux.org/?a8717ed4edd08901#2Da5MrcnkfFmpbtUS9ZWA5ijrVrRgxJiX8e2vSTdqSJ5',
+  },
+];
+---
+
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <p class="section-tag font-mono2" data-reveal>04 / Abrimos conversación</p>
+    <h2 class="font-display" data-reveal>¿Qué tienes <span class="gradient-text">entre manos?</span></h2>
+    <p class="lead" data-reveal>Respondo en uno o dos días.</p>
+
+    <div class="grid">
+      {
+        channels.map((c) => (
+          <article class="glass card" data-reveal>
+            <h3 class="font-display">{c.title}</h3>
+            <p>{c.text}</p>
+            <a href={c.href} target={c.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener">
+              {c.cta} <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding: 6rem 1.5rem 7rem;
+  }
+  .wrap {
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    letter-spacing: -0.02em;
+    margin: 1.2rem 0 0.6rem;
+  }
+  .lead {
+    color: var(--muted);
+    margin: 0 0 2.5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+  .card {
+    border-radius: 1.3rem;
+    padding: 1.7rem;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(34 211 238 / 0.4);
+    box-shadow: 0 14px 36px rgb(0 0 0 / 0.4);
+  }
+  .card h3 {
+    font-size: 1.3rem;
+    margin: 0 0 0.6rem;
+  }
+  .card p {
+    color: var(--muted);
+    margin: 0 0 1.2rem;
+    font-size: 0.97rem;
+  }
+  .card a {
+    color: var(--cyan);
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .card a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
