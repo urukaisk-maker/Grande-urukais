@@ -31,7 +31,7 @@ src/
     Contact.astro            email, newsletter, café, debate Linux
     Footer.astro
   data/
-    book.ts                  niveles y capítulos ← SUSTITUIR por el índice real
+    book.ts                  índice real del libro (38 capítulos, del repo del libro)
     projects.ts              proyectos y enlaces reales
   styles/global.css          tokens de diseño («taller abierto futurista»)
 public/
@@ -53,6 +53,5 @@ public/
 
 ## Pendiente (fase siguiente)
 
-- Sustituir los títulos de capítulo de ejemplo por el índice real en `src/data/book.ts`.
 - Portada final del libro y covers de proyecto definitivas (hoy: CSS + iconos SVG).
 - Despliegue: sitio estático (`dist/`) en el VPS/Garuda o en cualquier hosting estático.

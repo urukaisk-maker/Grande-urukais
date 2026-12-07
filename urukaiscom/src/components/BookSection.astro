@@ -1,11 +1,11 @@
 ---
-import { bookLevels, totalChapters } from '../data/book';
+import { bookLevels, totalChapters, chapterUrl } from '../data/book';
 
 const bookData = JSON.stringify(
   bookLevels.map((l) => ({
     id: l.id,
     name: l.name,
-    chapters: l.chapters.map((c, i) => ({ title: c.title, kind: c.kind, key: `${l.id}-${i}` })),
+    chapters: l.chapters.map((c, i) => ({ title: c.title, num: c.num, slug: c.slug, key: `${l.id}-${i}` })),
   })),
 );
 ---
@@ -27,7 +27,7 @@ const bookData = JSON.stringify(
           <a class="btn-primary" href="https://libro.urukais.com/" target="_blank" rel="noopener">
             Abrir el libro <span aria-hidden="true">↗</span>
           </a>
-          <a class="btn-ghost" href="https://libro.urukais.com/" target="_blank" rel="noopener">
+          <a class="btn-ghost" href="https://libro.urukais.com/capitulos/01-introduccion/" target="_blank" rel="noopener">
             Leer el capítulo 1
           </a>
         </div>
@@ -86,17 +86,16 @@ const bookData = JSON.stringify(
           </header>
           <ul class="chapters">
             {level.chapters.map((ch, i) => (
-              <li>
-                <label class="chapter">
-                  <input
-                    type="checkbox"
-                    class="read-toggle"
-                    data-key={`${level.id}-${i}`}
-                    data-level-id={level.id}
-                  />
-                  <span class="chapter-title">{ch.title}</span>
-                  <span class="kind font-mono2">{ch.kind}</span>
-                </label>
+              <li class="chapter">
+                <input
+                  type="checkbox"
+                  class="read-toggle"
+                  data-key={`${level.id}-${i}`}
+                  data-level-id={level.id}
+                  aria-label={`Marcar como leído: ${ch.title}`}
+                />
+                <a class="chapter-title" href={chapterUrl(ch)} target="_blank" rel="noopener">{ch.title}</a>
+                <span class="kind font-mono2">Cap. {ch.num}</span>
               </li>
             ))}
           </ul>
@@ -119,7 +118,7 @@ const bookData = JSON.stringify(
 <script type="application/json" id="book-data" set:html={bookData} />
 
 <script>
-  interface ChapterHit { title: string; kind: string; key: string; level: number; levelName: string }
+  interface ChapterHit { title: string; num: string; slug: string; key: string; level: number; levelName: string }
   const STORAGE_KEY = 'urukais-book-progress-v1';
 
   const readSet = new Set<string>(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
@@ -199,8 +198,7 @@ const bookData = JSON.stringify(
     resultsList.innerHTML = '';
     hits.forEach((hit) => {
       const li = document.createElement('li');
-      const label = document.createElement('label');
-      label.className = 'chapter';
+      li.className = 'chapter';
       const checkbox = document.createElement('input');
       checkbox.type = 'checkbox';
       checkbox.className = 'read-toggle result-toggle';
@@ -213,14 +211,16 @@ const bookData = JSON.stringify(
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...readSet]));
         refreshProgress();
       });
-      const title = document.createElement('span');
+      const title = document.createElement('a');
       title.className = 'chapter-title';
-      title.textContent = `${hit.title} `;
+      title.href = `https://libro.urukais.com/capitulos/${hit.slug}/`;
+      title.target = '_blank';
+      title.rel = 'noopener';
+      title.textContent = hit.title;
       const meta = document.createElement('span');
       meta.className = 'kind font-mono2';
-      meta.textContent = `Nivel ${hit.level} · ${hit.kind}`;
-      label.append(checkbox, title, meta);
-      li.appendChild(label);
+      meta.textContent = `Nivel ${hit.level} · Cap. ${hit.num}`;
+      li.append(checkbox, title, meta);
       resultsList.appendChild(li);
     });
     if (resultsEmpty) resultsEmpty.hidden = hits.length > 0;
@@ -466,6 +466,12 @@ const bookData = JSON.stringify(
   .chapter-title {
     flex: 1;
     font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .chapter-title:hover {
+    color: var(--cyan);
+    text-decoration: underline;
   }
   .chapter input:checked + .chapter-title {
     color: var(--muted);
