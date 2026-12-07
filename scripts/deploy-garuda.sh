@@ -133,8 +133,11 @@ if $SEED; then
   # Invoke ts-node directly instead of `prisma db seed`: Prisma's seed runner
   # spawns `ts-node` by name and fails with ENOENT when node_modules/.bin is
   # not on PATH inside the container. seed.ts is standalone (own PrismaClient).
+  # --include=dev is required: the image sets NODE_ENV=production, under
+  # which npm silently omits devDependencies ("up to date" and ts-node
+  # never lands in node_modules).
   docker compose -f "$COMPOSE_FILE" --env-file "$ENV_FILE" run --rm --user root backend \
-    sh -c 'npm install --no-save --loglevel=error ts-node@10.9.2 typescript@5.5.4 && ./node_modules/.bin/ts-node prisma/seed.ts'
+    sh -c 'npm install --no-save --include=dev --loglevel=error ts-node@10.9.2 typescript@5.5.4 && ./node_modules/.bin/ts-node prisma/seed.ts'
   ok "Seed aplicado"
 fi
 
